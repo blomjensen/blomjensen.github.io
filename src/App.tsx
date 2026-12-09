@@ -13,6 +13,21 @@ const sections = ['home', 'portfolio', 'studies', 'about', 'contact'];
 const mobileLayoutQuery = '(max-width: 860px)';
 const pageTransitionDuration = 820;
 
+function readHashTarget() {
+  const raw = window.location.hash.slice(1);
+  if (!raw) return '';
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}
+
+function findById(root: ParentNode | null | undefined, id: string) {
+  if (!root || !id) return null;
+  return root.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
+}
+
 function usesDocumentScroll() {
   return window.matchMedia(mobileLayoutQuery).matches;
 }
@@ -126,8 +141,10 @@ function AppContent() {
   useScrollStopClickGuard(portfolioPanelRef, activePage === 'portfolio');
 
   const scrollToSection = (sectionId: string) => {
-    setActiveSection(sectionId);
-    portfolioPanelRef.current?.querySelector<HTMLElement>(`#${sectionId}`)?.scrollIntoView({ behavior: 'smooth' });
+    const target = findById(portfolioPanelRef.current, sectionId);
+    if (!target) return;
+    if (sections.includes(sectionId)) setActiveSection(sectionId);
+    target.scrollIntoView({ behavior: 'smooth' });
   };
 
   const getPagePanel = (page: 'portfolio' | 'lab') =>
@@ -141,7 +158,7 @@ function AppContent() {
     sectionId?: string,
   ) =>
     page === 'portfolio' && sectionId
-      ? panel.querySelector<HTMLElement>(`#${sectionId}`) ?? panel
+      ? findById(panel, sectionId) ?? panel
       : panel;
 
   const setWindowScrollInstantly = (top: number) => {
@@ -282,11 +299,64 @@ function AppContent() {
       const nextPage = window.location.pathname.endsWith('/lab/') ? 'lab' : 'portfolio';
       setActivePage(nextPage);
       if (nextPage === 'portfolio' && window.location.hash) {
-        window.setTimeout(() => scrollToSection(window.location.hash.slice(1)), 60);
+        window.setTimeout(() => scrollToSection(readHashTarget()), 60);
       }
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  // Direct links such as blomjensen.no/#contact: jump once the page has
+  // rendered, and keep the target in place for a few seconds while images
+  // load and shift the layout, unless the visitor starts scrolling.
+  useEffect(() => {
+    if (activePage !== 'portfolio') return;
+    const targetId = readHashTarget();
+    if (!targetId) return;
+
+    let visitorScrolled = false;
+    const markVisitorScroll = () => {
+      visitorScrolled = true;
+    };
+    const jump = () => {
+      if (visitorScrolled) return;
+      const target = findById(portfolioPanelRef.current, targetId);
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      if (sections.includes(targetId)) setActiveSection(targetId);
+    };
+
+    let secondFrame = 0;
+    const firstFrame = window.requestAnimationFrame(() => {
+      secondFrame = window.requestAnimationFrame(jump);
+    });
+    if (document.readyState !== 'complete') window.addEventListener('load', jump, { once: true });
+    // Lazy images above the target keep changing the height for a while.
+    const content = portfolioPanelRef.current?.querySelector('main');
+    const layoutObserver = new ResizeObserver(jump);
+    if (content) layoutObserver.observe(content);
+    const stopFollowing = window.setTimeout(() => layoutObserver.disconnect(), 3000);
+    const interactionEvents = ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const;
+    interactionEvents.forEach((type) => window.addEventListener(type, markVisitorScroll, { passive: true }));
+
+    return () => {
+      window.cancelAnimationFrame(firstFrame);
+      window.cancelAnimationFrame(secondFrame);
+      window.removeEventListener('load', jump);
+      layoutObserver.disconnect();
+      window.clearTimeout(stopFollowing);
+      interactionEvents.forEach((type) => window.removeEventListener(type, markVisitorScroll));
+    };
+    // Runs once on first load; later hash changes are handled below.
+  }, []);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      if (window.location.pathname.endsWith('/lab/')) return;
+      scrollToSection(readHashTarget());
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
   useEffect(() => {
