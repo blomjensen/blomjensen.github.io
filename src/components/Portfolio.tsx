@@ -739,7 +739,7 @@ export function Portfolio() {
                 {project.video ? (
                   <span className="project-thumb project-thumb-video">
                     <ViewportVideoPreview
-                      src={project.video.src}
+                      src={project.video.previewSrc ?? project.video.src}
                       poster={project.video.poster}
                       playbackPosition={videoPlaybackPosition}
                     />
