@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPoi
 import { content } from '../content';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ViewportVideoPreview } from './ViewportVideoPreview';
+import { InstagramFeed } from './InstagramFeed';
 
 const posterSrc = '/projects/transitions-portugal/poster.jpg';
 
@@ -392,6 +393,7 @@ export function Photography() {
           )}
         </article>
       </div>
+      <InstagramFeed />
     </section>
   );
 }
