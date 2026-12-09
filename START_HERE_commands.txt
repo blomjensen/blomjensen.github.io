@@ -1,0 +1,16 @@
+PORTFOLIO HOMEPAGE — QUICK START (Vite)
+
+Project folder:
+/Users/bjornblomjensen/Developer/bjorn-portfolio
+
+START
+cd /Users/bjornblomjensen/Developer/bjorn-portfolio
+npm install
+npm run dev
+
+STOP
+Ctrl + C
+
+BUILD + PREVIEW (optional)
+npm run build
+npm run preview
