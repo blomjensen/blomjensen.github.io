@@ -25,6 +25,9 @@ export type ProjectImageRow = {
 
 export type ProjectVideo = {
   src: string;
+  // Small, low-bitrate copy for the project list thumbnail. Must have the
+  // same duration as `src`, since the playback position is shared.
+  previewSrc?: string;
   poster?: string;
   caption?: LocalizedText;
 };
@@ -82,6 +85,7 @@ export const projects: Project[] = [
     ],
     video: {
       src: '/projects/impermanence-maintenance/aho-models/working-model.mp4',
+      previewSrc: '/projects/impermanence-maintenance/aho-models/working-model-thumb.mp4',
       poster: '/projects/impermanence-maintenance/aho-models/working-model-poster.webp',
       caption: {
         en: 'Working model in 1:200',

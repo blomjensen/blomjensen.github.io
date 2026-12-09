@@ -314,7 +314,7 @@ export function Photography() {
             <span className="study-number">01</span>
             <span className="study-thumb">
               <ViewportVideoPreview
-                src="/projects/transitions-portugal/transitions-2fps.mp4"
+                src="/projects/transitions-portugal/transitions-2fps-thumb.mp4"
                 poster={posterSrc}
               />
             </span>
