@@ -9,6 +9,33 @@ import * as SunCalc from 'suncalc';
 const SITE_LATITUDE = 61.22328;
 const SITE_LONGITUDE = 6.48036;
 const SUN_DATE = '2026-06-21';
+const SITE_TIME_ZONE = 'Europe/Oslo';
+
+// Minutes that SITE_TIME_ZONE is ahead of UTC at the given instant.
+function siteOffsetMinutes(timestamp: number) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: SITE_TIME_ZONE,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: 'numeric',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: 'numeric',
+  }).formatToParts(new Date(timestamp));
+  const get = (type: string) => Number(parts.find((part) => part.type === type)?.value ?? 0);
+  const asUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'));
+  return Math.round((asUtc - Math.floor(timestamp / 60000) * 60000) / 60000);
+}
+
+// The instant when the site's wall clock shows the given date and time,
+// regardless of the visitor's own time zone.
+function siteTime(year: number, month: number, day: number, hours: number, minutes = 0) {
+  const wallClock = Date.UTC(year, month - 1, day, hours, minutes);
+  let instant = wallClock - siteOffsetMinutes(wallClock) * 60000;
+  const corrected = wallClock - siteOffsetMinutes(instant) * 60000;
+  if (corrected !== instant) instant = corrected;
+  return new Date(instant);
+}
 // Rotation of the RealityCapture model relative to the north-up reference image.
 const MODEL_NORTH_OFFSET = (5 * Math.PI) / 6;
 
@@ -73,10 +100,10 @@ export function ProjectModelViewer({ src, title }: { src: string; title: string 
     let model: THREE.Object3D | null = null;
     let disposed = false;
 
-    const parseLocalDate = () => {
+    const parseSiteDate = () => {
       const value = dateInputRef.current?.value || SUN_DATE;
       const [year, month, day] = value.split('-').map(Number);
-      return new Date(year, month - 1, day, 12, 0, 0, 0);
+      return { year, month, day };
     };
 
     const formatTime = (hours: number) => {
@@ -87,9 +114,9 @@ export function ProjectModelViewer({ src, title }: { src: string; title: string 
 
     let modelRadius = 1;
     const updateSun = () => {
-      const date = parseLocalDate();
+      const { year, month, day } = parseSiteDate();
       const time = Number(timeInputRef.current?.value ?? 12);
-      date.setHours(Math.floor(time), Math.round((time % 1) * 60), 0, 0);
+      const date = siteTime(year, month, day, Math.floor(time), Math.round((time % 1) * 60));
       const position = SunCalc.getPosition(date, SITE_LATITUDE, SITE_LONGITUDE);
       const azimuth = (position.azimuth * Math.PI) / 180 + MODEL_NORTH_OFFSET;
       const altitude = (position.altitude * Math.PI) / 180;
@@ -103,10 +130,10 @@ export function ProjectModelViewer({ src, title }: { src: string; title: string 
     };
 
     const updateSunPath = () => {
-      const date = parseLocalDate();
-      const times = SunCalc.getTimes(date, SITE_LATITUDE, SITE_LONGITUDE);
-      const sunrise = times.sunrise ?? new Date(date.setHours(5, 0, 0, 0));
-      const sunset = times.sunset ?? new Date(date.setHours(22, 0, 0, 0));
+      const { year, month, day } = parseSiteDate();
+      const times = SunCalc.getTimes(siteTime(year, month, day, 12), SITE_LATITUDE, SITE_LONGITUDE);
+      const sunrise = times.sunrise ?? siteTime(year, month, day, 5);
+      const sunset = times.sunset ?? siteTime(year, month, day, 22);
       const points = [];
       const steps = 48;
       const duration = sunset.getTime() - sunrise.getTime();
