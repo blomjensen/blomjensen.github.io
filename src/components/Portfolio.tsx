@@ -534,6 +534,46 @@ export function Portfolio() {
     };
   }, [gallery, galleryImages.length]);
 
+  // Keep keyboard and screen-reader focus inside the open gallery: move
+  // focus to the close button, make the page behind inert, and return
+  // focus to whatever opened the gallery when it closes.
+  const isGalleryOpen = gallery !== null;
+  useEffect(() => {
+    if (!isGalleryOpen) return;
+
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const appRoot = document.getElementById('root');
+    const rootWasInert = appRoot?.hasAttribute('inert') ?? true;
+    if (appRoot && !rootWasInert) appRoot.setAttribute('inert', '');
+    galleryRef.current?.querySelector<HTMLElement>('.project-gallery-close')?.focus({ preventScroll: true });
+
+    const wrapTabFocus = (event: KeyboardEvent) => {
+      const node = galleryRef.current;
+      if (event.key !== 'Tab' || !node) return;
+      const focusable = Array.from(
+        node.querySelectorAll<HTMLElement>('button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'),
+      );
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey && (active === first || !node.contains(active))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (active === last || !node.contains(active))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', wrapTabFocus);
+
+    return () => {
+      document.removeEventListener('keydown', wrapTabFocus);
+      if (appRoot && !rootWasInert) appRoot.removeAttribute('inert');
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    };
+  }, [isGalleryOpen]);
+
   useLayoutEffect(() => {
     const positionLock = positionLockRef.current;
     if (positionLock) {
