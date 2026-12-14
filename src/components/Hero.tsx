@@ -35,6 +35,7 @@ const heroCopy = {
       { label: 'Profile', value: 'Landscape architect, AHO 2026', href: undefined },
       { label: 'Email', value: 'bjorn@blom-jensen.no', href: 'mailto:bjorn@blom-jensen.no' },
       { label: 'Phone', value: '+47 906 40 381', href: 'tel:+4790640381' },
+      { label: 'CV', value: 'CV (PDF)', href: '/files/bjorn-blom-jensen-cv-2026.pdf' },
       {
         label: 'Diploma project, AHO 2026',
         value: 'Impermanence & Maintenance',
@@ -66,6 +67,7 @@ const heroCopy = {
       { label: 'Profil', value: 'Landskapsarkitekt, AHO 2026', href: undefined },
       { label: 'E-post', value: 'bjorn@blom-jensen.no', href: 'mailto:bjorn@blom-jensen.no' },
       { label: 'Telefon', value: '+47 906 40 381', href: 'tel:+4790640381' },
+      { label: 'CV', value: 'CV (PDF)', href: '/files/bjorn-blom-jensen-cv-2026.pdf' },
       {
         label: 'Diplomoppgave AHO 2026',
         value: 'Impermanence & Maintenance',
@@ -112,6 +114,7 @@ export function Hero({ onExploreClick }: HeroProps) {
       <div className="hero-lower">
         <dl className="hero-details" aria-label={copy.metadataLabel}>
           {copy.details.map((detail) => {
+            const isCv = detail.href?.endsWith('.pdf');
             const isAhoPage = detail.href?.includes('aho.no');
 
             return (
@@ -122,15 +125,26 @@ export function Hero({ onExploreClick }: HeroProps) {
                   <InteractiveLink
                     className="hero-detail-link"
                     href={detail.href}
-                    target={detail.href.startsWith('http') ? '_blank' : undefined}
-                    rel={detail.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    target={isCv || detail.href.startsWith('http') ? '_blank' : undefined}
+                    rel={isCv || detail.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                     aria-label={
                       detail.href.startsWith('http')
                         ? `${detail.value} (${language === 'no' ? 'åpnes i ny fane' : 'opens in a new tab'})`
                         : undefined
                     }
-                    previewAlt={isAhoPage ? 'Preview of the AHO diploma project page' : undefined}
-                    previewHref={isAhoPage ? detail.href : undefined}
+                    trackingEvent={isCv ? 'cv-download' : undefined}
+                    trackingData={isCv ? { document: 'cv-2026' } : undefined}
+                    previewSrc={isCv ? '/files/previews/bjorn-blom-jensen-cv-2026.png' : undefined}
+                    previewAlt={
+                      isCv
+                        ? language === 'no'
+                          ? 'Første side av CV-en'
+                          : 'First page of the CV'
+                        : isAhoPage
+                          ? 'Preview of the AHO diploma project page'
+                          : undefined
+                    }
+                    previewHref={isCv || isAhoPage ? detail.href : undefined}
                     previewClassName={isAhoPage ? 'interactive-link-preview--aho' : undefined}
                     previewContent={
                       isAhoPage ? (
