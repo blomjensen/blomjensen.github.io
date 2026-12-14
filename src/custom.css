@@ -1,7 +1,7 @@
 :root {
   --paper: #f7f7f5;
-  --surface: #ffffff;
-  --ink: #111111;
+  --surface: #fdfdfb;
+  --ink: #111412;
   --muted: #666963;
   --soft: #eceee9;
   --line: #d8d9d2;
@@ -53,7 +53,16 @@ a {
 }
 
 button:focus-visible,
-a:focus-visible {
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 1px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* Date fields keep focus in their inner segments, where :focus-visible does not apply. */
+input[type='date']:focus {
   outline: 1px solid var(--accent);
   outline-offset: 4px;
 }
@@ -751,7 +760,7 @@ main {
 .aho-page-preview-header {
   align-items: baseline;
   border-bottom: 1px solid #dedfda;
-  font-size: 0.58rem;
+  font-size: 0.6875rem;
 }
 
 .aho-page-preview-header strong {
@@ -777,7 +786,7 @@ main {
 
 .aho-page-preview-copy span {
   color: #5f625e;
-  font-size: 0.58rem;
+  font-size: 0.6875rem;
 }
 
 .aho-page-preview img {
@@ -805,7 +814,11 @@ main {
   border: 1px solid var(--ink);
   background: var(--ink);
   color: var(--surface);
-  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hero-contact-action.fx-55:hover,
@@ -942,7 +955,7 @@ dd {
   gap: 0.9rem;
   min-width: 0;
   margin: 0;
-  padding: 1.15rem 1.2rem 1.35rem;
+  padding: 1.15rem 0 1.35rem;
   border-top: 0;
   border-bottom: 1px solid var(--line);
 }
@@ -950,7 +963,7 @@ dd {
 .hero-capabilities > p,
 .hero-capabilities li > span:last-child {
   color: var(--muted);
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   line-height: 1.3;
   text-transform: uppercase;
@@ -963,7 +976,7 @@ dd {
 .hero-capabilities ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: 0.85rem 1.2rem;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -971,10 +984,10 @@ dd {
 
 .hero-capabilities li {
   display: grid;
-  justify-items: center;
+  justify-items: start;
   gap: 0.5rem;
   min-width: 0;
-  text-align: center;
+  text-align: left;
 }
 
 .hero-capabilities li > span:last-child {
@@ -1072,7 +1085,8 @@ dd {
 .lab-eyebrow {
   margin: 0;
   color: var(--lab-dim);
-  font-size: 0.68rem;
+  text-shadow: 0 1px 0.6rem rgb(0 0 0 / 0.6);
+  font-size: 0.6875rem;
   font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1140,6 +1154,7 @@ dd {
 }
 
 .lab-work .lab-eyebrow {
+  text-shadow: none;
   color: #657068;
 }
 
@@ -1204,7 +1219,7 @@ dd {
 
 .lab-experiment figcaption {
   color: #657068;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -1220,7 +1235,7 @@ dd {
   grid-template-columns: auto minmax(0, 1fr) auto;
   gap: 1rem;
   color: #535b55;
-  font-size: 0.68rem;
+  font-size: 0.6875rem;
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1534,7 +1549,7 @@ dd {
   padding: 0.6rem 0 0.15rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 0.65rem;
+  font-size: 0.6875rem;
   line-height: 1.2;
 }
 
@@ -2631,7 +2646,9 @@ dd {
 }
 
 .sequence-control:focus-visible {
-  outline: none;
+  outline: 2px solid rgb(255 255 255 / 0.95);
+  outline-offset: -2px;
+  box-shadow: 0 0 0 4px rgb(0 0 0 / 0.35);
 }
 
 .study-sequence figcaption {
@@ -3089,7 +3106,7 @@ dd {
 
   .hero-capabilities li > span:last-child {
     max-width: none;
-    font-size: 0.61rem;
+    font-size: 0.6875rem;
     line-height: 1.22;
     white-space: nowrap;
   }
@@ -3580,4 +3597,9 @@ dd {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
+}
+
+/* The Aquateket scans carry a white paper margin; crop it in the list thumbnail. */
+.study-thumb--bleed img {
+  scale: 1.16;
 }

@@ -355,7 +355,7 @@ export function Photography() {
             onClick={() => toggleStudy('aquateket')}
           >
             <span className="study-number">02</span>
-            <span className="study-thumb"><img src={aquateketImages[0]} alt="" loading="lazy" /></span>
+            <span className="study-thumb study-thumb--bleed"><img src={aquateketImages[0]} alt="" loading="lazy" /></span>
             <span className="study-summary-copy">
               <span className="project-category">{c.aquateketCategory}</span>
               <strong id="aquateket-heading">{c.aquateketTitle}</strong>
