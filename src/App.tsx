@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Hero } from './components/Hero';
 import { Navigation } from './components/Navigation';
 import { LabView } from './components/Lab';
@@ -343,8 +344,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <LanguageProvider>
-      <AppContent />
-    </LanguageProvider>
+    <ErrorBoundary>
+      <LanguageProvider>
+        <AppContent />
+      </LanguageProvider>
+    </ErrorBoundary>
   );
 }
