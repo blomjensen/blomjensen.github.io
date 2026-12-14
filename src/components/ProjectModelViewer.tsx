@@ -67,7 +67,9 @@ export function ProjectModelViewer({ src, title }: { src: string; title: string 
     resize();
 
     const dracoLoader = new DRACOLoader();
-    dracoLoader.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.178.0/examples/jsm/libs/draco/');
+    // Decoder copied from three@0.178.0 (examples/jsm/libs/draco), served from
+    // this site instead of jsDelivr. Update the files if three is upgraded.
+    dracoLoader.setDecoderPath(`${import.meta.env.BASE_URL}draco/`);
     const loader = new GLTFLoader();
     loader.setDRACOLoader(dracoLoader);
     let model: THREE.Object3D | null = null;
