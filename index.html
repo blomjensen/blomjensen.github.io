@@ -37,6 +37,22 @@
     />
     <meta name="twitter:image" content="https://blomjensen.no/og-image.jpg" />
     <title>Bjørn Blom-Jensen | Landskapsarkitekt i Oslo</title>
+    <script>
+      // Owner opt-out: visit /?notrack once per browser to stop Umami
+      // counting it, /?track to count it again. Umami reads this key.
+      (function () {
+        try {
+          var params = new URLSearchParams(location.search);
+          if (!params.has('notrack') && !params.has('track')) return;
+          if (params.has('notrack')) localStorage.setItem('umami.disabled', '1');
+          else localStorage.removeItem('umami.disabled');
+          params.delete('notrack');
+          params.delete('track');
+          var query = params.toString();
+          history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash);
+        } catch (error) {}
+      })();
+    </script>
     <script defer src="https://cloud.umami.is/script.js" data-website-id="a99437ca-f07f-4638-8037-f9ee510fccd7"></script>
     <script type="application/ld+json">
       {

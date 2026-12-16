@@ -197,7 +197,14 @@ export function Navigation({
             {item.label}
           </button>
         ))}
-        <button type="button" className="nav-link nav-language" data-nav-surface onClick={toggleLanguageAndClose}>
+        <button
+          type="button"
+          className="nav-link nav-language"
+          data-nav-surface
+          onClick={toggleLanguageAndClose}
+          data-umami-event="language-switch"
+          data-umami-event-to={language === 'en' ? 'no' : 'en'}
+        >
           {language === 'en' ? 'NO' : 'EN'}
         </button>
         <button
@@ -241,6 +248,8 @@ export function Navigation({
           className="nav-mobile-icon nav-mobile-language"
           data-nav-surface
           onClick={toggleLanguageAndClose}
+          data-umami-event="language-switch"
+          data-umami-event-to={language === 'en' ? 'no' : 'en'}
           aria-label={language === 'en' ? 'Bytt til norsk' : 'Switch to English'}
           title={language === 'en' ? 'Norsk' : 'English'}
         >

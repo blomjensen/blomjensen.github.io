@@ -39,6 +39,21 @@ function siteTime(year: number, month: number, day: number, hours: number, minut
 // Rotation of the RealityCapture model relative to the north-up reference image.
 const MODEL_NORTH_OFFSET = (5 * Math.PI) / 6;
 
+// Report the first orbit and the first sun-path change per model and page
+// load. Kept outside the component so closing and reopening a project does
+// not count again.
+const trackedModelInputs = new Set<string>();
+
+function trackModelInput(src: string, input: 'orbit' | 'sun') {
+  const key = `${src}|${input}`;
+  if (trackedModelInputs.has(key)) return;
+  trackedModelInputs.add(key);
+  const model = src.split('/').pop()?.replace(/\.[^.]+$/, '') ?? src;
+  (window as Window & {
+    umami?: { track: (event: string, data?: Record<string, string>) => void };
+  }).umami?.track('model-interact', { model, input });
+}
+
 export function ProjectModelViewer({ src, title }: { src: string; title: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const dateInputRef = useRef<HTMLInputElement>(null);
@@ -185,6 +200,12 @@ export function ProjectModelViewer({ src, title }: { src: string; title: string 
     dateInput?.addEventListener('input', updateSunPath);
     timeInput?.addEventListener('input', updateSun);
 
+    const trackOrbit = () => trackModelInput(src, 'orbit');
+    const trackSun = () => trackModelInput(src, 'sun');
+    controls.addEventListener('start', trackOrbit);
+    dateInput?.addEventListener('input', trackSun);
+    timeInput?.addEventListener('input', trackSun);
+
     renderer.setAnimationLoop(() => {
       controls.update();
       renderer.render(scene, camera);
@@ -194,10 +215,13 @@ export function ProjectModelViewer({ src, title }: { src: string; title: string 
       disposed = true;
       resizeObserver.disconnect();
       renderer.setAnimationLoop(null);
+      controls.removeEventListener('start', trackOrbit);
       controls.dispose();
       dracoLoader.dispose();
       dateInput?.removeEventListener('input', updateSunPath);
       timeInput?.removeEventListener('input', updateSun);
+      dateInput?.removeEventListener('input', trackSun);
+      timeInput?.removeEventListener('input', trackSun);
       sun.geometry.dispose();
       (sun.material as THREE.Material).dispose();
       sunPath.geometry.dispose();
