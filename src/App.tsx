@@ -13,6 +13,7 @@ import { LanguageProvider, useLanguage } from './contexts/LanguageContext';
 const sections = ['home', 'portfolio', 'studies', 'about', 'contact'];
 const mobileLayoutQuery = '(max-width: 860px)';
 const pageTransitionDuration = 820;
+const sectionViewDelay = 1000;
 
 function readHashTarget() {
   const raw = window.location.hash.slice(1);
@@ -264,6 +265,22 @@ function AppContent() {
           ? 'Bjørn Blom-Jensen | Landscape Architect in Oslo'
           : 'Bjørn Blom-Jensen | Landskapsarkitekt i Oslo';
   }, [activePage, language]);
+
+  // Umami sees no page change when visitors scroll between sections, so
+  // report each section once per page load after it has stayed active for a
+  // second. The delay skips sections passed during smooth scrolling.
+  const trackedSectionsRef = useRef(new Set<string>());
+  useEffect(() => {
+    if (activePage !== 'portfolio' || activeSection === 'home') return;
+    if (trackedSectionsRef.current.has(activeSection)) return;
+    const timer = window.setTimeout(() => {
+      trackedSectionsRef.current.add(activeSection);
+      (window as Window & {
+        umami?: { track: (event: string, data?: Record<string, string>) => void };
+      }).umami?.track('section-view', { section: activeSection });
+    }, sectionViewDelay);
+    return () => window.clearTimeout(timer);
+  }, [activePage, activeSection]);
 
   useEffect(() => {
     const handleScroll = () => {

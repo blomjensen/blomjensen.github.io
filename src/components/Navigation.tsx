@@ -190,6 +190,8 @@ export function Navigation({
             data-nav-surface
             key={item.id}
             onClick={() => activate(item)}
+            data-umami-event="nav-click"
+            data-umami-event-target={item.id}
             aria-current={isCurrent(item) ? 'true' : undefined}
           >
             {item.label}
@@ -218,7 +220,14 @@ export function Navigation({
         {isMenuOpen && (
           <nav id="mobile-navigation" className="mobile-menu" aria-label={labels.mobileNav}>
             {items.filter((item) => item.id !== 'lab').map((item) => (
-              <button type="button" key={item.id} onClick={() => activate(item)} aria-current={isCurrent(item) ? 'true' : undefined}>
+              <button
+                type="button"
+                key={item.id}
+                onClick={() => activate(item)}
+                data-umami-event="nav-click"
+                data-umami-event-target={item.id}
+                aria-current={isCurrent(item) ? 'true' : undefined}
+              >
                 {item.label}
               </button>
             ))}
