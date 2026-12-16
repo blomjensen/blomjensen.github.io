@@ -30,12 +30,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [initial] = useState(getInitialLanguage);
   const [language, setLanguage] = useState<Language>(initial.language);
 
-  // Record the language the site opened in as session data. identify() is
-  // not a custom event, so it does not change Umami's bounce count.
+  // Record session data once per page load: the language the site opened in,
+  // and whether the browser is driven by automation (navigator.webdriver, set
+  // by Selenium, Puppeteer, Playwright and similar). Such visits are kept and
+  // labelled, not dropped, since a recruiter's tool may be one of them.
+  // identify() is not a custom event, so it does not change the bounce count.
   useEffect(() => {
     (window as Window & {
       umami?: { identify: (data: Record<string, string>) => void };
-    }).umami?.identify({ site_language: initial.language, language_source: initial.source });
+    }).umami?.identify({
+      site_language: initial.language,
+      language_source: initial.source,
+      automated: navigator.webdriver ? 'ja' : 'nei',
+    });
   }, [initial]);
 
   useEffect(() => {
