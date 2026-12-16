@@ -17,17 +17,26 @@ function getBrowserLanguage(): Language {
   return preferred.startsWith('no') || preferred.startsWith('nb') || preferred.startsWith('nn') ? 'no' : 'en';
 }
 
-function getInitialLanguage(): Language {
-  if (typeof window === 'undefined') return 'en';
+function getInitialLanguage(): { language: Language; source: 'saved' | 'browser' } {
+  if (typeof window === 'undefined') return { language: 'en', source: 'browser' };
 
   const saved = localStorage.getItem('language');
-  if (saved === 'no' || saved === 'en') return saved;
+  if (saved === 'no' || saved === 'en') return { language: saved, source: 'saved' };
 
-  return getBrowserLanguage();
+  return { language: getBrowserLanguage(), source: 'browser' };
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState<Language>(getInitialLanguage);
+  const [initial] = useState(getInitialLanguage);
+  const [language, setLanguage] = useState<Language>(initial.language);
+
+  // Record the language the site opened in as session data. identify() is
+  // not a custom event, so it does not change Umami's bounce count.
+  useEffect(() => {
+    (window as Window & {
+      umami?: { identify: (data: Record<string, string>) => void };
+    }).umami?.identify({ site_language: initial.language, language_source: initial.source });
+  }, [initial]);
 
   useEffect(() => {
     localStorage.setItem('language', language);
