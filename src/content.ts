@@ -42,7 +42,7 @@ export const content = {
       kicker: 'Landscape / capture / model',
       title: 'LAB',
       intro:
-        'Technical experiments with drones, scanning and 3D. Several are unfinished.',
+        'Here I try out ways of capturing, reconstructing and showing terrain, using drones, scanning and 3D. Several of the experiments are unfinished.',
       heroAlt: 'Point-cloud reconstruction of the terrain and vegetation at Kjenesskreda',
       lenses: [
         { label: 'Capture', value: 'Drone · image · scan' },
@@ -77,7 +77,7 @@ export const content = {
           number: '01',
           meta: 'Kjenesskreda · photogrammetry · WebGPU',
           title: 'Gaussian splat viewer',
-          description: 'Kjenesskreda reconstructed in 3D from drone and ground photos.',
+          description: 'An attempt to reconstruct Kjenesskreda in 3D from drone and ground photos.',
           image: '/projects/impermanence-maintenance/01-drone-overview-bw.webp',
           alt: 'Drone view of the avalanche path at Kjenesskreda',
           caption: 'Source capture · Kjenesskreda, 2025',
@@ -143,11 +143,11 @@ export const content = {
     about: {
       title: 'About',
       p1:
-        'I am a landscape architect from AHO, interested in how digital tools can be used to understand sites and communicate projects.',
+        'I am a landscape architect from AHO, and particularly curious about how digital tools can be used to understand sites, develop ideas and communicate projects.',
       p2:
-        'I work analytically, from mapping to model and detail. What I draw should work in practice, look good, and be possible to build and maintain.',
+        'I work in an analytical and exploratory way, from mapping to model and detail, and I care that what I draw works in practice, looks good, and can be built and maintained.',
       p3:
-        'I am looking for a practice where I can use both landscape architecture and digital tools, and learn from others.',
+        'I am now looking to join a practice where I can use both landscape architecture and digital tools, and learn from others.',
     },
     contact: {
       title: 'Get in touch',
@@ -207,7 +207,7 @@ export const content = {
       kicker: 'Landskap / innsamling / modell',
       title: 'LAB',
       intro:
-        'Tekniske forsøk med droner, skanning og 3D. Flere er uferdige.',
+        'Her prøver jeg ut måter å registrere, gjenskape og vise terreng på, med droner, skanning og 3D. Flere av forsøkene er uferdige.',
       heroAlt: 'Punktskyrekonstruksjon av terreng og vegetasjon ved Kjenesskreda',
       lenses: [
         { label: 'Innsamling', value: 'Drone · bilde · skann' },
@@ -242,7 +242,7 @@ export const content = {
           number: '01',
           meta: 'Kjenesskreda · fotogrammetri · WebGPU',
           title: 'Gaussian splat-viewer',
-          description: 'Kjenesskreda rekonstruert i 3D fra drone- og bakkebilder.',
+          description: 'Et forsøk på å gjenskape Kjenesskreda i 3D fra drone- og bakkebilder.',
           image: '/projects/impermanence-maintenance/01-drone-overview-bw.webp',
           alt: 'Droneblikk over skredløpet ved Kjenesskreda',
           caption: 'Kildemateriale · Kjenesskreda, 2025',
@@ -308,11 +308,11 @@ export const content = {
     about: {
       title: 'Om meg',
       p1:
-        'Jeg er landskapsarkitekt fra AHO og interessert i hvordan digitale verktøy kan brukes til å forstå steder og formidle prosjekter.',
+        'Jeg er landskapsarkitekt fra AHO og er særlig nysgjerrig på hvordan digitale verktøy kan brukes til å forstå steder, utvikle ideer og formidle prosjekter.',
       p2:
-        'Jeg arbeider analytisk, fra kartlegging til modell og detalj. Det jeg tegner, skal fungere i praksis, se bra ut og kunne bygges og vedlikeholdes.',
+        'Jeg arbeider analytisk og utforskende, fra kartlegging til modell og detalj, og er opptatt av at det jeg tegner skal fungere i praksis, se bra ut og være mulig å bygge og vedlikeholde.',
       p3:
-        'Jeg ser etter et kontor der jeg kan bruke både landskapsfaget og digitale verktøy, og lære av andre.',
+        'Nå ser jeg etter et fagmiljø der jeg kan bruke både landskapsfaget og digitale verktøy, og lære av andre.',
     },
     contact: {
       title: 'Ta kontakt',
