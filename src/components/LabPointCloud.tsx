@@ -12,6 +12,8 @@ type LabPointCloudProps = {
   size: string;
   /** Replaces the image caption while the points are shown. */
   openCaption: string;
+  /** The data licence requires this, so it shows with the still image too. */
+  credit: { label: string; url: string; license: string; licenseUrl: string };
   /** The still image. It stays in place until the first frame is ready. */
   children: ReactNode;
   caption: string;
@@ -29,6 +31,7 @@ export function LabPointCloud({
   copy,
   size,
   openCaption,
+  credit,
   children,
   caption,
   isPageActive,
@@ -143,7 +146,14 @@ export function LabPointCloud({
           </div>
         )}
       </div>
-      <figcaption>{isOpen ? openCaption : caption}</figcaption>
+      <figcaption>
+        {isOpen ? openCaption : caption}
+        <span className="lab-viewer-credit">
+          <a href={credit.url} target="_blank" rel="noreferrer">{credit.label}</a>
+          {' · '}
+          <a href={credit.licenseUrl} target="_blank" rel="noreferrer license">{credit.license}</a>
+        </span>
+      </figcaption>
       <p className="lab-viewer-message" role="status">
         {state === 'loading' && copy.loading}
         {state === 'ready' && copy.hint}

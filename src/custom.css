@@ -1315,6 +1315,16 @@ dd {
   font-size: 0.8125rem;
 }
 
+.lab-viewer-credit {
+  display: block;
+  text-transform: none;
+}
+
+.lab-viewer-credit a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .lab-viewer-message {
   min-height: 1.5em;
   margin: 0.35rem 0 0;

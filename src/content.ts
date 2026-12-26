@@ -90,7 +90,13 @@ export const content = {
           pointCloud: {
             src: '/lab-data/esefjorden-points.bin',
             size: '2.4 MB',
-            openCaption: 'LiDAR of Esefjorden · 400,000 of 3.1 million points',
+            openCaption: 'Esefjorden · 400,000 of 3.1 million points',
+            credit: {
+              label: 'LiDAR ©Kartverket',
+              url: 'https://www.kartverket.no/en',
+              license: 'CC BY 4.0',
+              licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+            },
           },
         },
       ],
@@ -246,7 +252,13 @@ export const content = {
           pointCloud: {
             src: '/lab-data/esefjorden-points.bin',
             size: '2,4 MB',
-            openCaption: 'LiDAR av Esefjorden · 400 000 av 3,1 millioner punkter',
+            openCaption: 'Esefjorden · 400 000 av 3,1 millioner punkter',
+            credit: {
+              label: 'LiDAR ©Kartverket',
+              url: 'https://www.kartverket.no/',
+              license: 'CC BY 4.0',
+              licenseUrl: 'https://creativecommons.org/licenses/by/4.0/deed.no',
+            },
           },
         },
       ],
