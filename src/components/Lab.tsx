@@ -1,5 +1,6 @@
 import { content } from '../content';
 import { useLanguage } from '../contexts/LanguageContext';
+import { LabPointCloud } from './LabPointCloud';
 
 type LabViewProps = {
   onPageChange: (page: 'portfolio', sectionId?: string) => void;
@@ -53,16 +54,30 @@ export function LabView({ onPageChange, isActive }: LabViewProps) {
 
         <div className="lab-grid">
           {copy.experiments.map((experiment) => (
-            <article className="lab-experiment" key={experiment.title}>
+            <article className="lab-experiment" key={experiment.number}>
               <figure>
-                <img src={experiment.image} alt={experiment.alt} loading="lazy" />
-                <figcaption>{experiment.caption}</figcaption>
+                {'pointCloud' in experiment ? (
+                  <LabPointCloud
+                    {...experiment.pointCloud}
+                    title={experiment.title}
+                    caption={experiment.caption}
+                    copy={copy.viewer}
+                    isPageActive={isActive}
+                  >
+                    <img src={experiment.image} alt={experiment.alt} loading="lazy" />
+                  </LabPointCloud>
+                ) : (
+                  <>
+                    <img src={experiment.image} alt={experiment.alt} loading="lazy" />
+                    <figcaption>{experiment.caption}</figcaption>
+                  </>
+                )}
               </figure>
               <div className="lab-experiment-copy">
                 <div className="lab-experiment-line">
                   <span>{experiment.number}</span>
                   <p>{experiment.meta}</p>
-                  <p className="lab-status">{copy.inDevelopment}</p>
+                  <p className="lab-status">{'pointCloud' in experiment ? copy.prototype : copy.inDevelopment}</p>
                 </div>
                 <h3>{experiment.title}</h3>
                 <p>{experiment.description}</p>
