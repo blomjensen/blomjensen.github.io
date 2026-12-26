@@ -63,12 +63,12 @@ export const projects: Project[] = [
     title: { en: 'Impermanence & Maintenance', no: 'Impermanence & Maintenance' },
     category: { en: 'Diploma project, AHO, Spring 2026', no: 'Diplomprosjekt, AHO, vår 2026' },
     description: {
-      en: 'A calibrated road-protection infrastructure between mountain, water, risk, and seasonal maintenance at Kjenesskreda.',
-      no: 'En kalibrert rassikringsinfrastruktur mellom fjell, vann, risiko og sesongbasert vedlikehold ved Kjenesskreda.',
+      en: 'Avalanche protection for FV55 at Kjenesskreda, Esefjorden.',
+      no: 'Rassikring av FV55 ved Kjenesskreda, Esefjorden.',
     },
     fullDescription: {
-      en: 'At Kjenesskreda near Balestrand, FV55 occupies a narrow threshold between mountain and water, movement and settlement, risk and view. The project asks how the existing road can become a more precise and perceptible form of protection. Through terrain mapping, point clouds, digital simulations, and 1:200 physical models, snow, water, debris, and runoff are studied as recurring landscape processes. Modular walls, a protective gallery, and an avalanche dam slow, redirect, and collect material while making the work of maintenance visible. Developed with Trong Le and supervised by Luis Callejas.',
-      no: 'Ved Kjenesskreda nær Balestrand ligger FV55 i en smal terskel mellom fjell og vann, bevegelse og bosetting, risiko og utsikt. Prosjektet undersøker hvordan den eksisterende veien kan bli en mer presis og lesbar form for sikring. Gjennom terrengkartlegging, punktskyer, digitale simuleringer og fysiske modeller i 1:200 studeres snø, vann, løsmasser og avrenning som tilbakevendende landskapsprosesser. Modulære vegger, en beskyttende skredgalleri-konstruksjon og en skredvoll bremser, leder og samler materialer, samtidig som vedlikeholdsarbeidet blir synlig. Utviklet med Trong Le og veiledet av Luis Callejas.',
+      en: 'At Kjenesskreda near Balestrand, FV55 runs between a steep mountainside and the fjord and is exposed to avalanches. The project proposes modular walls, a gallery and an avalanche dam that slow, redirect and collect snow and debris, and make the maintenance visible. We worked with terrain mapping, point clouds, digital simulations and 1:200 models.',
+      no: 'Ved Kjenesskreda nær Balestrand går FV55 mellom en bratt fjellside og fjorden, og er utsatt for skred. Prosjektet foreslår modulære vegger, et skredgalleri og en skredvoll som bremser, leder og samler snø og løsmasser, og gjør vedlikeholdet synlig. Vi arbeidet med terrengkartlegging, punktskyer, digitale simuleringer og modeller i 1:200.',
     },
     facts: [
       { label: { en: 'Period', no: 'Periode' }, value: { en: 'Spring 2026', no: 'Vår 2026' } },
@@ -88,8 +88,8 @@ export const projects: Project[] = [
       previewSrc: '/projects/impermanence-maintenance/aho-models/working-model-thumb.mp4',
       poster: '/projects/impermanence-maintenance/aho-models/working-model-poster.webp',
       caption: {
-        en: 'Working model in 1:200',
-        no: 'Arbeidsmodell i 1:200',
+        en: 'Working model 1:200',
+        no: 'Arbeidsmodell 1:200',
       },
     },
     modelViewers: [
@@ -100,8 +100,8 @@ export const projects: Project[] = [
           no: 'Interaktiv diplommodell',
         },
         caption: {
-          en: 'A navigable RealityCapture model of the final diploma study.',
-          no: 'En navigerbar RealityCapture-modell av det ferdige diplomstudiet.',
+          en: 'RealityCapture model',
+          no: 'RealityCapture-modell',
         },
       },
     ],
@@ -109,51 +109,51 @@ export const projects: Project[] = [
       {
         src: '/projects/impermanence-maintenance/10-plan-aho.webp',
         caption: {
-          en: 'Plan drawing develops a calibrated sequence of road protection along the edge of Esefjorden.',
-          no: 'Planen utvikler en kalibrert sekvens av rassikring langs kanten av Esefjorden.',
+          en: 'Plan',
+          no: 'Plan',
         },
         fit: 'wide',
       },
       {
         src: '/projects/impermanence-maintenance/00-point-cloud-aho.webp',
         caption: {
-          en: 'Point-cloud study to read and understand the landscape.',
-          no: 'Punktskystudie for å lese og forstå landskapet.',
+          en: 'Point cloud, Kjenesskreda',
+          no: 'Punktsky, Kjenesskreda',
         },
       },
       {
         src: '/projects/impermanence-maintenance/11-model-bw-aho.webp',
         caption: {
-          en: 'A black-and-white model study tests modular protection between the road and the moving slope.',
-          no: 'Et svart-hvitt modellstudie tester modulær sikring mellom veien og den bevegelige skråningen.',
+          en: 'Model work',
+          no: 'Modellarbeid',
         },
       },
       {
         src: '/projects/impermanence-maintenance/12-drone-aho.webp',
         caption: {
-          en: 'Aerial view situates the exposed road between the avalanche slope and the fjord.',
-          no: 'Dronebildet plasserer den utsatte veien mellom skredskråningen og fjorden.',
+          en: 'Avalanche at Kjenesskreda, drone photo',
+          no: 'Skred ved Kjenesskreda, dronefoto',
         },
       },
       {
         src: '/projects/impermanence-maintenance/13-maintenance-model-aho.webp',
         caption: {
-          en: 'The working model makes the relationship between protection, material movement, and maintenance tangible.',
-          no: 'Arbeidsmodellen konkretiserer forholdet mellom sikring, materialbevegelse og vedlikehold.',
+          en: 'Model 1:200',
+          no: 'Modell 1:200',
         },
       },
       {
         src: '/projects/impermanence-maintenance/05-gallery-detail.webp',
         caption: {
-          en: 'Model detail studies the transition between open road, gallery structure, and moving ground.',
-          no: 'Modelldetaljen undersøker overgangen mellom åpen vei, gallerikonstruksjon og bevegelig terreng.',
+          en: 'Gallery, model 1:200',
+          no: 'Skredgalleri, modell 1:200',
         },
       },
       {
         src: '/projects/impermanence-maintenance/06-gallery-luis.webp',
         caption: {
-          en: 'A close model view reveals how the gallery structure meets unstable terrain and the waterline.',
-          no: 'Et nært modellbilde viser hvordan gallerikonstruksjonen møter ustabilt terreng og vannlinjen.',
+          en: 'Gallery, model 1:200',
+          no: 'Skredgalleri, modell 1:200',
         },
       },
     ],
@@ -161,8 +161,8 @@ export const projects: Project[] = [
       {
         src: '/projects/impermanence-maintenance/process-01-risk-map.webp',
         caption: {
-          en: 'A national terrain map situates Kjenesskreda within Norway\'s wider distribution of avalanche hazard points.',
-          no: 'Et nasjonalt terrengkart plasserer Kjenesskreda i den bredere fordelingen av skredutsatte punkter i Norge.',
+          en: 'Avalanche hazard points in Norway',
+          no: 'Skredutsatte punkter i Norge',
         },
         fit: 'contain',
       },
@@ -176,22 +176,22 @@ export const projects: Project[] = [
           {
             src: '/projects/impermanence-maintenance/07-cc-bottom.webp',
             caption: {
-              en: 'Computational terrain study: lower slope view.',
-              no: 'Beregnet terrengstudie: nedre skråningsperspektiv.',
+              en: 'Point cloud, from below',
+              no: 'Punktsky, nedenfra',
             },
           },
           {
             src: '/projects/impermanence-maintenance/08-cc-top.webp',
             caption: {
-              en: 'Computational terrain study: top view.',
-              no: 'Beregnet terrengstudie: topperspektiv.',
+              en: 'Point cloud, from above',
+              no: 'Punktsky, ovenfra',
             },
           },
           {
             src: '/projects/impermanence-maintenance/09-cc-side.webp',
             caption: {
-              en: 'Computational terrain study: side view.',
-              no: 'Beregnet terrengstudie: sideperspektiv.',
+              en: 'Point cloud, from the side',
+              no: 'Punktsky, fra siden',
             },
           },
         ],
@@ -209,8 +209,8 @@ export const projects: Project[] = [
           {
             src: '/projects/impermanence-maintenance/aho-models/model-wide.webp',
             caption: {
-              en: 'Working model in 1:200',
-              no: 'Arbeidsmodell i 1:200',
+              en: 'Working model 1:200',
+              no: 'Arbeidsmodell 1:200',
             },
           },
           {
@@ -237,12 +237,12 @@ export const projects: Project[] = [
     title: { en: 'The Road', no: 'The Road' },
     category: { en: 'AHO studio, Autumn 2025', no: 'AHO-studio, høst 2025' },
     description: {
-      en: 'A pair project on roadside protection, terrain, and movement at Lonavatnet along Rv13.',
-      no: 'Et parprosjekt om veisikring, terreng og bevegelse ved Lonavatnet langs Rv13.',
+      en: 'Road protection along Rv13 at Lonavatnet.',
+      no: 'Veisikring langs Rv13 ved Lonavatnet.',
     },
     fullDescription: {
-      en: 'Developed in the course The Road (60.540), the project treats roads and their material, ecological, and social systems as constructed landscapes. At Lonavatnet along Rv13, the pair project uses high-resolution site mapping and physical models to study a sequence of protective structures across a steep roadside condition. Developed with Trong Le.',
-      no: 'Prosjektet ble utviklet i kurset The Road (60.540) og behandler veier og deres materielle, økologiske og sosiale systemer som konstruerte landskap. Ved Lonavatnet langs Rv13 bruker parprosjektet detaljert stedskartlegging og fysiske modeller til å undersøke en sekvens av sikringskonstruksjoner i en bratt veisituasjon. Utviklet med Trong Le.',
+      en: 'Protective structures along a steep stretch of Rv13 at Lonavatnet. We worked with detailed site mapping and physical models.',
+      no: 'Sikringskonstruksjoner langs en bratt strekning av Rv13 ved Lonavatnet. Vi arbeidet med detaljert stedskartlegging og fysiske modeller.',
     },
     facts: [
       { label: { en: 'Period', no: 'Periode' }, value: { en: 'Autumn 2025', no: 'Høst 2025' } },
@@ -254,23 +254,23 @@ export const projects: Project[] = [
       {
         src: '/projects/the_road/01_model_overview.webp',
         caption: {
-          en: 'Physical model tests a sequence of protective structures between the steep slope and road corridor.',
-          no: 'Den fysiske modellen tester en sekvens av sikringskonstruksjoner mellom den bratte fjellsiden og veikorridoren.',
+          en: 'Model',
+          no: 'Modell',
         },
       },
       {
         src: '/projects/the_road/02_map.webp',
         caption: {
-          en: 'The 1:10,000 site map locates the intervention along Rv13 between Lonavatnet and Botnen.',
-          no: 'Stedskartet i 1:10 000 lokaliserer inngrepet langs Rv13 mellom Lonavatnet og Botnen.',
+          en: 'Map 1:10,000',
+          no: 'Kart 1:10 000',
         },
         fit: 'contain',
       },
       {
         src: '/projects/the_road/04_render.webp',
         caption: {
-          en: 'Atmospheric study reads the road sequence under low light and steep terrain exposure.',
-          no: 'Atmosfærestudien leser veisekvensen i lavt lys og eksponert, bratt terreng.',
+          en: 'Render',
+          no: 'Visualisering',
         },
       },
     ],
@@ -278,15 +278,15 @@ export const projects: Project[] = [
       {
         src: '/projects/the_road/process_01_study.webp',
         caption: {
-          en: 'Overhead model compares the spacing, reach, and transitions of the protective elements.',
-          no: 'Modellen sett ovenfra sammenligner avstand, rekkevidde og overganger mellom sikringselementene.',
+          en: 'Protective structures, model',
+          no: 'Sikringskonstruksjoner, modell',
         },
       },
       {
         src: '/projects/the_road/01_model_detail.webp',
         caption: {
-          en: 'Close model view studies the junction between mesh structure, terrain, and road edge.',
-          no: 'Nærstudiet undersøker møtet mellom nettkonstruksjon, terreng og veikant.',
+          en: 'Model, detail',
+          no: 'Modell, detalj',
         },
       },
     ],
@@ -297,12 +297,12 @@ export const projects: Project[] = [
     title: { en: 'Borgeskogen', no: 'Borgeskogen' },
     category: { en: 'AHO studio, Spring 2025', no: 'AHO-studio, vår 2025' },
     description: {
-      en: 'A collaborative landscape study of terrain, water, and everyday access at Borgeskogen.',
-      no: 'En samarbeidsstudie av terreng, vann og hverdagsadkomst i Borgeskogen.',
+      en: 'Terrain, water and access at Borgeskogen.',
+      no: 'Terreng, vann og adkomst i Borgeskogen.',
     },
     fullDescription: {
-      en: 'Developed in the course Systems: Hydropolis (60.619), the project moves between territorial reading and close-range spatial detail at Borgeskogen. Relief mapping, eye-level model studies, and a 1:50 construction section test how ground, vegetation, drainage, local stone, and movement meet at the site. Developed with Dimitra.',
-      no: 'Prosjektet ble utviklet i kurset Systemer: Hydropolis (60.619) og beveger seg mellom territoriell lesning og nærgående romlig detalj i Borgeskogen. Relieffkartlegging, modellstudier i øyehøyde og et konstruksjonssnitt i 1:50 tester hvordan terreng, vegetasjon, drenering, lokal stein og bevegelse møtes på stedet. Utviklet med Dimitra.',
+      en: 'The project works with terrain, vegetation, drainage and local stone at Borgeskogen, from relief maps to a 1:50 construction section.',
+      no: 'Prosjektet arbeider med terreng, vegetasjon, drenering og lokal stein i Borgeskogen, fra relieffkart til konstruksjonssnitt i 1:50.',
     },
     facts: [
       { label: { en: 'Period', no: 'Periode' }, value: { en: '2025', no: '2025' } },
@@ -324,23 +324,23 @@ export const projects: Project[] = [
       {
         src: '/projects/borgeskogen/01_scene.webp',
         caption: {
-          en: 'Eye-level model study tests vegetation, material edges, and movement through the site.',
-          no: 'Modellstudiet i øyehøyde tester vegetasjon, materialkanter og bevegelse gjennom stedet.',
+          en: 'Model',
+          no: 'Modell',
         },
       },
       {
         src: '/projects/borgeskogen/03_detail_section.webp',
         caption: {
-          en: 'The 1:50 section coordinates local red granite, drainage layers, and birch, poplar, and rowan planting.',
-          no: 'Snittet i 1:50 samordner lokal rød granitt, drenerende lag og planting av bjørk, poppel og rogn.',
+          en: 'Section 1:50. Red granite, birch, poplar and rowan',
+          no: 'Snitt 1:50. Rød granitt, bjørk, poppel og rogn',
         },
         fit: 'contain',
       },
       {
         src: '/projects/borgeskogen/02_scapemap.webp',
         caption: {
-          en: 'Relief-based scapemap makes the larger terrain structure and gradients legible.',
-          no: 'Det relieffbaserte scapemapet synliggjør den større terrengstrukturen og gradientene.',
+          en: 'Scapemap',
+          no: 'Scapemap',
         },
         fit: 'contain',
       },
@@ -349,8 +349,8 @@ export const projects: Project[] = [
       {
         src: '/projects/borgeskogen/process_01_board.webp',
         caption: {
-          en: 'Working board connects the regional aerial view to the project\'s drawn terrain structure.',
-          no: 'Arbeidsplaten kobler det regionale flybildet til prosjektets tegnede terrengstruktur.',
+          en: 'Aerial photo and terrain drawing',
+          no: 'Flyfoto og terrengtegning',
         },
         fit: 'contain',
       },
@@ -368,12 +368,12 @@ export const projects: Project[] = [
       no: 'AHO-studio, vår 2023',
     },
     description: {
-      en: 'A layered reading of Røstlandet, its settlement structure, stone walls, and cultural landscape.',
-      no: 'En lagdelt lesning av Røstlandet, bebyggelsesstrukturen, steinmurene og kulturlandskapet.',
+      en: 'Settlement, stone walls and cultural landscape on Røstlandet.',
+      no: 'Bebyggelse, steinmurer og kulturlandskap på Røstlandet.',
     },
     fullDescription: {
-      en: 'The project began in spring 2023 in the course Commons – Place and territories in the north (61.160), where Group C worked on Røstlandet and the pressure on bird-cliff and cultural landscapes. Bjørn continued the project independently in spring 2024. Layered mapping compares orthophoto, relief, settlement, and registered stone walls across scales to read how existing boundaries and everyday movement are shaped by terrain and water.',
-      no: 'Prosjektet begynte våren 2023 i kurset Fellesrom – Sted og territorier i nord (61.160), der gruppe C arbeidet med Røstlandet og fuglefjellene og kulturlandskapet under press. Bjørn videreførte prosjektet selvstendig våren 2024. Lagdelt kartlegging sammenligner ortofoto, relieff, bebyggelse og registrerte steinmurer på tvers av skalaer for å lese hvordan eksisterende grenser og hverdagsbevegelse formes av terreng og vann.',
+      en: 'The project began as group work in spring 2023, about bird cliffs and cultural landscapes under pressure. I continued it on my own in spring 2024. Maps of relief, settlement and registered stone walls show how terrain and water shape boundaries and movement.',
+      no: 'Prosjektet begynte som gruppearbeid våren 2023 og handlet om fuglefjell og kulturlandskap under press. Jeg arbeidet videre med det alene våren 2024. Kart over relieff, bebyggelse og registrerte steinmurer viser hvordan terreng og vann former grenser og ferdsel.',
     },
     facts: [
       {
@@ -421,8 +421,8 @@ export const projects: Project[] = [
       {
         src: '/projects/rost/04-house-landscape.webp',
         caption: {
-          en: 'A weathered house stands within Røstlandet’s low coastal terrain and open horizon.',
-          no: 'Et værslitt hus står i Røstlandets lave kystterreng og åpne horisont.',
+          en: 'House on Røstlandet',
+          no: 'Hus på Røstlandet',
         },
       },
     ],
@@ -473,16 +473,16 @@ export const projects: Project[] = [
           {
             src: '/projects/rost/09-settlement-change-analysis.webp',
             caption: {
-              en: 'Settlement change is read as a sequence of named places along Røstlandet’s main route.',
-              no: 'Bosettingsendringen leses som en sekvens av navngitte steder langs Røstlandets hovedforbindelse.',
+              en: 'Settlement change 1:5000',
+              no: 'Endring av bosetning 1:5000',
             },
             fit: 'contain',
           },
           {
             src: '/projects/rost/15-storm-surge-baseline.webp',
             caption: {
-              en: 'Baseline and 200-year storm surge. Map study from 2023, switching every two seconds.',
-              no: 'Utgangspunkt og 200-års stormflo. Kartstudie fra 2023, med to sekunder mellom visningene.',
+              en: 'Baseline and 200-year storm surge, 2023',
+              no: 'Utgangspunkt og 200-års stormflo, 2023',
             },
             fit: 'contain',
             animationSrc: '/projects/rost/15-storm-surge-comparison.gif',
@@ -490,8 +490,8 @@ export const projects: Project[] = [
           {
             src: '/projects/rost/17-grav-territorial-context.webp',
             caption: {
-              en: 'Grav within Røstlandet’s settlement structure',
-              no: 'Grav i Røstlandets bebyggelsesstruktur',
+              en: 'Grav on Røstlandet',
+              no: 'Grav på Røstlandet',
             },
             fit: 'contain',
           },
@@ -515,8 +515,8 @@ export const projects: Project[] = [
           {
             src: '/projects/rost/08-terrain-model.webp',
             caption: {
-              en: 'The terrain model makes the subtle relief, building clusters, and exposed coastal ground legible as one landscape.',
-              no: 'Terrengmodellen gjør det svake relieffet, bygningsklyngene og det eksponerte kystterrenget lesbart som ett landskap.',
+              en: 'Terrain model',
+              no: 'Terrengmodell',
             },
             fit: 'contain',
           },
@@ -527,15 +527,15 @@ export const projects: Project[] = [
           {
             src: '/projects/rost/11-physical-model-overview.webp',
             caption: {
-              en: 'The 1:1000 physical model translates subtle relief, settlement clusters, and cultivated ground into a shared terrain surface.',
-              no: 'Den fysiske modellen i 1:1000 oversetter svakt relieff, bebyggelsesklynger og dyrket mark til en sammenhengende terrengflate.',
+              en: 'Model 1:1000',
+              no: 'Modell 1:1000',
             },
           },
           {
             src: '/projects/rost/12-physical-model-detail.webp',
             caption: {
-              en: 'Close model studies make the relationship between buildings, farm mounds, drainage lines, and exposed ground tangible.',
-              no: 'Nærstudier av modellen synliggjør forholdet mellom bebyggelse, gårdshauger, dreneringslinjer og eksponert terreng.',
+              en: 'Model 1:1000, detail',
+              no: 'Modell 1:1000, detalj',
             },
           },
         ],
@@ -592,8 +592,8 @@ export const projects: Project[] = [
           {
             src: '/projects/rost/06-stone-causeway.webp',
             caption: {
-              en: 'A local stone causeway crosses shallow water and records an everyday landscape construction.',
-              no: 'En lokal steinbygd spong krysser grunt vann og dokumenterer en hverdagslig landskapskonstruksjon.',
+              en: 'Stone causeway',
+              no: 'Steinbygd spong',
             },
           },
           {
@@ -606,8 +606,8 @@ export const projects: Project[] = [
           {
             src: '/projects/rost/07-spatial-drawing.webp',
             caption: {
-              en: 'A spatial drawing connects Røst church, wet ground, stone boundaries, and the low settlement horizon.',
-              no: 'En romlig tegning kobler Røst kirke, våtmark, steingrenser og den lave bebyggelseshorisonten.',
+              en: 'Røst church – drawing',
+              no: 'Røst kirke – tegning',
             },
             fit: 'contain',
           },
@@ -640,8 +640,8 @@ export const projects: Project[] = [
           {
             src: '/projects/rost/05-settlement-stone-walls.webp',
             caption: {
-              en: 'Dry-stone walls structure the cultivated ground between Røst church and the surrounding settlement.',
-              no: 'Tørrmurer strukturerer kulturlandskapet mellom Røst kirke og den omkringliggende bebyggelsen.',
+              en: 'Stone walls by Røst church',
+              no: 'Steinmurer ved Røst kirke',
             },
           },
           {
@@ -668,12 +668,12 @@ export const projects: Project[] = [
     title: { en: 'Edge Landscape', no: 'Edge Landscape' },
     category: { en: 'AHO studio, Autumn 2024', no: 'AHO-studio, høst 2024' },
     description: {
-      en: 'A blue-green park system reconnecting forest edge, hidden streams, and post-war housing at Rødtvet.',
-      no: 'Et blågrønt parksystem som kobler sammen skogkant, skjulte bekker og etterkrigsbebyggelse på Rødtvet.',
+      en: 'Blue-green park system at Rødtvet, Oslo.',
+      no: 'Blågrønt parksystem på Rødtvet i Oslo.',
     },
     fullDescription: {
-      en: '“Structure Spaces of Tomorrow” reads Rødtvet as a neighbourhood shaped by three overlapping histories: agricultural land, post-war housing expansion, and a contemporary multicultural community. Fieldwork and aerial mapping trace how forest edges, waterways, housing types, schools, routes, and transport barriers structure everyday life. The project proposes a connected sequence of rain paths, community gardens, planted edges, and shared spaces that brings the area’s rural traces and hidden water systems into a new public landscape. Developed with Maria Ólöf Sigurðardsdóttir.',
-      no: '«Structure Spaces of Tomorrow» leser Rødtvet som et område formet av tre overlappende historier: jordbrukslandskapet, etterkrigstidens boligutbygging og dagens flerkulturelle nærmiljø. Feltarbeid og flyfotokartlegging følger hvordan skogkanter, vannløp, boligtyper, skoler, gangforbindelser og transportbarrierer strukturerer hverdagslivet. Prosjektet foreslår en sammenhengende sekvens av regnveier, felleshager, plantede kanter og felles møteplasser som kobler områdets landbruksspor og skjulte vannsystemer til et nytt offentlig landskap. Utviklet med Maria Ólöf Sigurðardsdóttir.',
+      en: '“Structure Spaces of Tomorrow” proposes rain paths, community gardens and meeting places at Rødtvet. They connect the forest edge and hidden streams to the post-war housing areas. The proposal builds on fieldwork and mapping of waterways, housing, routes and barriers.',
+      no: '«Structure Spaces of Tomorrow» foreslår regnveier, felleshager og møteplasser på Rødtvet. De kobler skogkanten og skjulte bekker til boligområdene fra etterkrigstiden. Forslaget bygger på feltarbeid og kartlegging av vannløp, bebyggelse, gangforbindelser og barrierer.',
     },
     facts: [
       { label: { en: 'Period', no: 'Periode' }, value: { en: 'Autumn 2024', no: 'Høst 2024' } },
@@ -694,8 +694,8 @@ export const projects: Project[] = [
       {
         src: '/projects/edge-landscape/01-structure-plan.webp',
         caption: {
-          en: 'The overall plan links the forest edge, housing landscape, rain paths, and shared growing spaces.',
-          no: 'Helhetsplanen kobler skogkanten, boliglandskapet, regnveier og felles dyrkingsarealer.',
+          en: 'Overall plan',
+          no: 'Helhetsplan',
         },
       },
       {
@@ -728,22 +728,22 @@ export const projects: Project[] = [
           {
             src: '/projects/edge-landscape/06-field-study-01.webp',
             caption: {
-              en: 'Field study 01 records the existing edge condition at Rødtvet.',
-              no: 'Feltstudie 01 dokumenterer den eksisterende kantsonen på Rødtvet.',
+              en: 'Field study 01',
+              no: 'Feltstudie 01',
             },
           },
           {
             src: '/projects/edge-landscape/07-field-study-02.webp',
             caption: {
-              en: 'Field study 02 follows water, ground, and movement through Rødtvet.',
-              no: 'Feltstudie 02 følger vann, terreng og bevegelse gjennom Rødtvet.',
+              en: 'Field study 02',
+              no: 'Feltstudie 02',
             },
           },
           {
             src: '/projects/edge-landscape/08-field-study-03.webp',
             caption: {
-              en: 'Field study 03 records the meeting between the housing landscape and forest edge.',
-              no: 'Feltstudie 03 dokumenterer møtet mellom boliglandskapet og skogkanten.',
+              en: 'Field study 03',
+              no: 'Feltstudie 03',
             },
           },
         ],
@@ -796,12 +796,12 @@ export const projects: Project[] = [
     title: { en: 'Design by Entropy', no: 'Design by Entropy' },
     category: { en: 'Pre-diploma, AHO, Autumn 2025', no: 'Prediplom, AHO, høst 2025' },
     description: {
-      en: 'A pre-diploma study of material change, maintenance, and long-term park performance in Oslo.',
-      no: 'En prediplomstudie av materialendring, drift og langvarig parkytelse i Oslo.',
+      en: 'Material change and maintenance in Oslo\'s parks.',
+      no: 'Materialendring og drift i parker i Oslo.',
     },
     fullDescription: {
-      en: 'Design by Entropy investigates how landscape architects can treat material change as a design premise rather than a defect to be repaired. Through talks with Bymiljøetaten and Sagene district, review of Parkinstruks, and field surveys in Alexander Kiellands plass, Lakkegata Aktivitetspark, and Rudolf Nilsens plass, the project studies how weather, use, maintenance, and detailing shape long-term performance in Oslo parks. The work develops the Patina Card as a compact field tool and forms the conceptual groundwork for the diploma project.',
-      no: 'Design by Entropy undersøker hvordan landskapsarkitekter kan behandle materialendring som et designpremiss i stedet for en feil som skal repareres. Gjennom samtaler med Bymiljøetaten og Bydel Sagene, lesning av Parkinstruks og feltstudier i Alexander Kiellands plass, Lakkegata Aktivitetspark og Rudolf Nilsens plass, undersøker prosjektet hvordan vær, bruk, drift og detaljering former langvarig ytelse i Oslos parker. Arbeidet utvikler Patina Card som et kompakt feltverktøy og danner det konseptuelle grunnlaget for diplomprosjektet.',
+      en: 'The project uses material change as a starting point for design. I surveyed wear, maintenance and detailing in three Oslo parks, talked to Bymiljøetaten and Sagene district, and read Parkinstruks. This led to the Patina Card, a small field tool, and became the basis for the diploma project.',
+      no: 'Prosjektet bruker materialendring som utgangspunkt for design. Jeg undersøkte slitasje, drift og detaljer i tre parker i Oslo, snakket med Bymiljøetaten og Bydel Sagene og leste Parkinstruks. Det førte til Patina Card, et lite feltverktøy, og ble grunnlaget for diplomprosjektet.',
     },
     facts: [
       { label: { en: 'Period', no: 'Periode' }, value: { en: 'Autumn 2025', no: 'Høst 2025' } },
@@ -831,8 +831,8 @@ export const projects: Project[] = [
       {
         src: '/projects/design-by-entropy/01-cover.webp',
         caption: {
-          en: 'The cover frames weathered timber as the central material image for the study.',
-          no: 'Forsiden rammer inn værslitt treverk som den sentrale materialfortellingen i studien.',
+          en: 'Cover',
+          no: 'Forside',
         },
       },
     ],
@@ -844,15 +844,15 @@ export const projects: Project[] = [
           {
             src: '/projects/design-by-entropy/02-case-page.webp',
             caption: {
-              en: 'A case page pairs park photography with the Patina Card sequence used in the fieldwork.',
-              no: 'En caseside kobler parkfotografi med Patina Card-sekvensen som ble brukt i feltarbeidet.',
+              en: 'Case C – Rudolf Nilsens plass',
+              no: 'Case C – Rudolf Nilsens plass',
             },
           },
           {
             src: '/projects/design-by-entropy/03-patina-cards.webp',
             caption: {
-              en: 'A comparative plate records recurring joints, edges, surfaces, and signs of wear across the parks.',
-              no: 'En sammenlignende plate registrerer tilbakevendende fuger, kanter, overflater og spor av slitasje på tvers av parkene.',
+              en: 'Materials and wear in the parks',
+              no: 'Materialer og slitasje i parkene',
             },
           },
         ],
@@ -872,22 +872,22 @@ export const projects: Project[] = [
           {
             src: '/projects/design-by-entropy/05-card-stone-feature.webp',
             caption: {
-              en: 'AKP 02 - Stone feature and geomembrane liner.',
-              no: 'AKP 02 - Steinelement og geomembran.',
+              en: 'AKP 02 - Wood railing.',
+              no: 'AKP 02 - Trerekkverk.',
             },
           },
           {
             src: '/projects/design-by-entropy/06-card-climbing-wall.webp',
             caption: {
-              en: 'AKP 03 - Climbing wall.',
-              no: 'AKP 03 - Klatrevegg.',
+              en: 'AKP 03 - Stone feature and geomembrane liner.',
+              no: 'AKP 03 - Steinelement og geomembran.',
             },
           },
           {
             src: '/projects/design-by-entropy/07-card-colored-benches.webp',
             caption: {
-              en: 'LAP 01 - Colored benches.',
-              no: 'LAP 01 - Fargede benker.',
+              en: 'LAP 01 - Pergola.',
+              no: 'LAP 01 - Pergola.',
             },
           },
           {
@@ -928,12 +928,12 @@ export const projects: Project[] = [
     title: { en: 'Perspective Engine', no: 'Perspective Engine' },
     category: { en: 'Decoding, Spring 2025', no: 'Decoding, vår 2025' },
     description: {
-      en: 'A physical artefact testing how different forms of perception can be layered in space.',
-      no: 'Et fysisk objekt som tester hvordan ulike former for persepsjon kan lagres lagvis i rommet.',
+      en: 'Object in wood and acrylic with four engraved panels.',
+      no: 'Objekt i tre og akryl med fire graverte plater.',
     },
     fullDescription: {
-      en: 'Perspective Engine is a wood-and-acrylic artefact developed through a critical design dialogue with AI. Four laser-engraved panels overlap human, animal, artificial, and speculative viewpoints, making perception dependent on the viewer’s position. The process tested both the possibilities and limitations of allowing an AI system to influence design decisions, proportions, fabrication, and presentation.',
-      no: 'Perspective Engine er et objekt i tre og akryl utviklet gjennom en kritisk designdialog med KI. Fire lasergraverte plater overlapper menneskelige, animalske, kunstige og spekulative perspektiver, slik at motivet avhenger av betrakterens posisjon. Prosessen undersøkte både mulighetene og begrensningene ved å la et KI-system påvirke designvalg, proporsjoner, fabrikasjon og presentasjon.',
+      en: 'Four laser-engraved acrylic panels show human, animal, artificial and speculative viewpoints. The image changes with where you stand. I developed the object in dialogue with AI, to test what happens when it influences design choices, proportions, fabrication and presentation.',
+      no: 'Fire lasergraverte akrylplater viser menneskelige, animalske, kunstige og spekulative perspektiver. Motivet endrer seg med hvor du står. Jeg utviklet objektet i dialog med KI, for å teste hva som skjer når den påvirker designvalg, proporsjoner, fabrikasjon og presentasjon.',
     },
     facts: [
       { label: { en: 'Period', no: 'Periode' }, value: { en: 'Spring 2025', no: 'Vår 2025' } },
@@ -952,16 +952,16 @@ export const projects: Project[] = [
         src: '/projects/perspective-engine/01-artifact-oblique.webp',
         fit: 'dark-contain',
         caption: {
-          en: 'The oblique view reveals how the engraved lines shift as four transparent panels overlap.',
-          no: 'Det skrå blikket viser hvordan de graverte linjene forskyves når fire transparente plater overlapper.',
+          en: 'Oblique view',
+          no: 'Sett på skrå',
         },
       },
       {
         src: '/projects/perspective-engine/02-artifact-front.webp',
         fit: 'dark-contain',
         caption: {
-          en: 'From the front, separate geometries align into a composite field of perception.',
-          no: 'Sett forfra samles de separate geometriene i et sammensatt persepsjonsfelt.',
+          en: 'Front view',
+          no: 'Sett forfra',
         },
       },
     ],
