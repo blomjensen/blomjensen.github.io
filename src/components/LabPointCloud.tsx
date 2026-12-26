@@ -1,0 +1,154 @@
+import { Minus, Plus, RotateCcw, RotateCw, X } from 'lucide-react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { content } from '../content';
+import type { Language } from '../contexts/LanguageContext';
+import type { PointCloudView } from '../lib/pointCloudView';
+
+type LabPointCloudProps = {
+  src: string;
+  title: string;
+  copy: (typeof content)[Language]['lab']['viewer'];
+  /** Shown on the open button, so nobody starts a large download unaware. */
+  size: string;
+  /** Replaces the image caption while the points are shown. */
+  openCaption: string;
+  /** The still image. It stays in place until the first frame is ready. */
+  children: ReactNode;
+  caption: string;
+  isPageActive: boolean;
+};
+
+type ViewerState = 'closed' | 'loading' | 'ready' | 'failed';
+
+const TURN = Math.PI / 12;
+const ZOOM = 1.25;
+
+export function LabPointCloud({
+  src,
+  title,
+  copy,
+  size,
+  openCaption,
+  children,
+  caption,
+  isPageActive,
+}: LabPointCloudProps) {
+  const [state, setState] = useState<ViewerState>('closed');
+  const hostRef = useRef<HTMLDivElement>(null);
+  const viewRef = useRef<PointCloudView | null>(null);
+  const openButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const isOpen = state === 'loading' || state === 'ready';
+
+  useEffect(() => {
+    const host = hostRef.current;
+    if (!isOpen || !host) return;
+
+    const abort = new AbortController();
+    const fail = () => {
+      if (!abort.signal.aborted) setState('failed');
+    };
+
+    // three.js and the point file are requested only after the visitor asks.
+    import('../lib/pointCloudView')
+      .then(({ mountPointCloud }) => {
+        abort.signal.throwIfAborted();
+        return mountPointCloud(host, { src, signal: abort.signal, onLost: fail });
+      })
+      .then((view) => {
+        if (abort.signal.aborted) {
+          view.dispose();
+          return;
+        }
+        viewRef.current = view;
+        setState('ready');
+      })
+      .catch(fail);
+
+    return () => {
+      abort.abort();
+      viewRef.current?.dispose();
+      viewRef.current = null;
+    };
+  }, [isOpen, src]);
+
+  useEffect(() => {
+    if (!isPageActive) setState('closed');
+  }, [isPageActive]);
+
+  // The open and close buttons replace each other, so carry keyboard focus over.
+  const wasOpenRef = useRef(false);
+  useEffect(() => {
+    if (wasOpenRef.current === isOpen) return;
+    wasOpenRef.current = isOpen;
+    if (!isPageActive) return;
+    (isOpen ? closeButtonRef : openButtonRef).current?.focus({ preventScroll: true });
+  }, [isOpen, isPageActive]);
+
+  return (
+    <>
+      <div className={`lab-viewer is-${state}`}>
+        {children}
+        {isOpen && (
+          <div
+            ref={hostRef}
+            className="lab-viewer-stage"
+            role="img"
+            aria-label={`${title}. ${openCaption}`}
+          />
+        )}
+
+        {isOpen ? (
+          <button
+            ref={closeButtonRef}
+            type="button"
+            className="lab-viewer-button lab-viewer-close"
+            aria-label={copy.close}
+            title={copy.close}
+            onClick={() => setState('closed')}
+          >
+            <X aria-hidden="true" />
+          </button>
+        ) : (
+          <div className="lab-viewer-start">
+            <button
+              ref={openButtonRef}
+              type="button"
+              className="lab-viewer-open"
+              onClick={() => setState('loading')}
+            >
+              {state === 'failed' ? copy.retry : copy.open}
+            </button>
+            <span>{size}</span>
+          </div>
+        )}
+
+        {state === 'ready' && (
+          <div className="lab-viewer-controls" role="group" aria-label={copy.controls}>
+            <button type="button" className="lab-viewer-button" aria-label={copy.turnLeft} title={copy.turnLeft} onClick={() => viewRef.current?.rotate(-TURN)}>
+              <RotateCcw aria-hidden="true" />
+            </button>
+            <button type="button" className="lab-viewer-button" aria-label={copy.turnRight} title={copy.turnRight} onClick={() => viewRef.current?.rotate(TURN)}>
+              <RotateCw aria-hidden="true" />
+            </button>
+            <button type="button" className="lab-viewer-button" aria-label={copy.zoomOut} title={copy.zoomOut} onClick={() => viewRef.current?.zoom(1 / ZOOM)}>
+              <Minus aria-hidden="true" />
+            </button>
+            <button type="button" className="lab-viewer-button" aria-label={copy.zoomIn} title={copy.zoomIn} onClick={() => viewRef.current?.zoom(ZOOM)}>
+              <Plus aria-hidden="true" />
+            </button>
+            <button type="button" className="lab-viewer-button lab-viewer-reset" onClick={() => viewRef.current?.reset()}>
+              {copy.reset}
+            </button>
+          </div>
+        )}
+      </div>
+      <figcaption>{isOpen ? openCaption : caption}</figcaption>
+      <p className="lab-viewer-message" role="status">
+        {state === 'loading' && copy.loading}
+        {state === 'ready' && copy.hint}
+        {state === 'failed' && copy.failed}
+      </p>
+    </>
+  );
+}
