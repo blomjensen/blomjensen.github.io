@@ -1188,7 +1188,7 @@ dd {
 
 .lab-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.16fr) minmax(0, 0.84fr);
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
   align-items: start;
   gap: 3rem;
 }
@@ -1229,6 +1229,51 @@ dd {
   overflow: hidden;
   background: #090b0a;
   color: #e7e8e3;
+}
+
+.lab-viewer-live {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #090b0a;
+  color: #e7e8e3;
+  overflow: hidden;
+}
+
+/* Clear until the points are ready, so the still image shows through. */
+.lab-viewer.is-loading .lab-viewer-live {
+  background: transparent;
+}
+
+.lab-viewer-live.is-expanded {
+  position: fixed;
+  width: 100vw;
+  height: 100dvh;
+}
+
+.lab-viewer-note {
+  position: absolute;
+  top: max(1rem, env(safe-area-inset-top));
+  left: max(1rem, env(safe-area-inset-left));
+  max-width: calc(100% - 8rem);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  text-shadow: 0 0 0.4rem #090b0a;
+  pointer-events: none;
+}
+
+.lab-viewer-note p {
+  margin: 0;
+}
+
+.lab-viewer-note a {
+  pointer-events: auto;
 }
 
 .lab-viewer-stage {
@@ -1304,10 +1349,21 @@ dd {
   outline-offset: -4px;
 }
 
-.lab-viewer-close {
+.lab-viewer-corner {
   position: absolute;
   top: 0;
   right: 0;
+  display: flex;
+}
+
+.is-expanded .lab-viewer-corner {
+  top: env(safe-area-inset-top);
+  right: env(safe-area-inset-right);
+}
+
+.is-expanded .lab-viewer-controls {
+  bottom: env(safe-area-inset-bottom);
+  left: env(safe-area-inset-left);
 }
 
 .lab-viewer-reset {
@@ -3264,10 +3320,6 @@ dd {
 
   .lab-experiment:nth-child(2) {
     margin-top: 0;
-  }
-
-  .lab-experiment:nth-child(2) figure img {
-    aspect-ratio: 4 / 3;
   }
 
   .lab-footer {
