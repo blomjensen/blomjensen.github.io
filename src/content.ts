@@ -26,7 +26,7 @@ export const content = {
       modeProjects: 'Projects',
       modeSkills: 'Methods',
       projectsIntro:
-        'Academic and independent work across terrain, infrastructure, mapping, model studies, and landscape systems.',
+        'Projects from AHO and work of my own, from avalanche protection and cultural landscapes to parks and physical objects.',
       skillsIntro:
         'Methods and tools used to read sites, test proposals, and communicate complex landscape conditions clearly.',
       more: 'More',
@@ -42,7 +42,7 @@ export const content = {
       kicker: 'Landscape / capture / model',
       title: 'LAB',
       intro:
-        'Experiments in how terrain can be captured, reconstructed, and experienced. The Lab extends the portfolio with unfinished technical studies and new ways of reading landscape.',
+        'Here I try out ways of capturing, reconstructing and showing terrain, using drones, scanning and 3D. Several of the experiments are unfinished.',
       heroAlt: 'Point-cloud reconstruction of the terrain and vegetation at Kjenesskreda',
       lenses: [
         { label: 'Capture', value: 'Drone · image · scan' },
@@ -51,7 +51,7 @@ export const content = {
       ],
       indexKicker: 'Field tests',
       indexTitle: 'Ongoing experiments',
-      indexIntro: 'Small, focused trials built from real sites and project material.',
+      indexIntro: 'Experiments with material from my own projects.',
       inDevelopment: 'Viewer in preparation',
       prototype: 'Prototype',
       viewer: {
@@ -71,13 +71,13 @@ export const content = {
         zoomOut: 'Zoom out',
         reset: 'Reset',
       },
-      note: 'Methods and limitations will be published with each experiment.',
+      note: 'Work in progress.',
       experiments: [
         {
           number: '01',
           meta: 'Kjenesskreda · photogrammetry · WebGPU',
           title: 'Gaussian splat viewer',
-          description: 'A spatial reconstruction from drone and ground imagery, testing how a captured scene can communicate scale, material conditions, and field observations.',
+          description: 'An attempt to reconstruct Kjenesskreda in 3D from drone and ground photos.',
           image: '/projects/impermanence-maintenance/01-drone-overview-bw.webp',
           alt: 'Drone view of the avalanche path at Kjenesskreda',
           caption: 'Source capture · Kjenesskreda, 2025',
@@ -86,7 +86,7 @@ export const content = {
           number: '02',
           meta: 'Kjenesskreda · LiDAR · point cloud',
           title: 'Terrain as points',
-          description: 'Laser data of the mountainside at Kjenesskreda and Esefjorden below. The area is 2.2 × 3.6 km. Forest returns dense points, while the fjord returns almost none.',
+          description: 'Laser data of the mountainside at Kjenesskreda and Esefjorden below. The area is 2.2 × 3.6 km. The forest shows up as dense points, while the fjord is left black because the points from the water surface have been removed.',
           image: '/projects/impermanence-maintenance/00-point-cloud-aho.webp',
           alt: 'Monochrome point cloud showing the steep terrain at Kjenesskreda',
           caption: 'Point-cloud study · Kjenesskreda, 2025',
@@ -105,17 +105,17 @@ export const content = {
       ],
     },
     studies: {
-      kicker: 'Fieldwork, material, and collective experiments',
+      kicker: 'Fieldwork, materials and workshops',
       title: 'Studies & workshops',
       intro:
-        'A selection of short-form investigations developed through fieldwork, photography, material testing, and collaborative workshops alongside larger projects.',
+        'Alongside the larger projects I have worked with photography, material tests and workshops. Here is a selection.',
       fieldworkLabel: 'Fieldwork & photography',
-      materialLabel: 'Material & representation studies',
-      workshopLabel: 'Workshops & collective experiments',
+      materialLabel: 'Material studies',
+      workshopLabel: 'Workshops',
       transitionsCategory: 'Self-initiated photographic study',
       projectTitle: 'Transitions — Portugal, 2025',
       description:
-        'A self-initiated photo series made during a study trip to Portugal in 2025. The same 36 photographs are shown at two speeds, allowing the sequence to be read at both a slow and a compressed rhythm.',
+        '36 photographs from a study trip to Portugal in 2025, shown at two speeds.',
       comparisonLabel: 'Transitions shown at two animation speeds',
       slowLabel: '0.5 fps',
       slowDetail: '36 photographs · 72-second loop',
@@ -128,7 +128,7 @@ export const content = {
       aquateketCategory: 'Material study, workshop, AHO 2021',
       aquateketTitle: 'Aquateket',
       aquateketDescription:
-        'A series of material experiments translating water conditions - rippling, cascading, and foaming - through paint, water, concrete, and organic material.',
+        'A series of experiments in showing rippling, cascading and foaming water with paint, water, concrete and organic material.',
       aquateketImages: [
         { alt: 'Wavy, paint drawn with a stick and scraped with a sharp object', label: 'Wavy\n"Paint dragged with a stick and scraped with a sharp object"' },
         { alt: 'Wavy, paint drawn with a stick in horizontal strokes', label: 'Wavy\n"Paint dragged with a stick in horizontal strokes"' },
@@ -143,11 +143,11 @@ export const content = {
     about: {
       title: 'About',
       p1:
-        'I am a landscape architect educated at AHO, and I am particularly curious about how digital tools and new technology can be used to understand sites, develop ideas, and communicate landscape projects.',
+        'I am a landscape architect from AHO, and particularly curious about how digital tools can be used to understand sites, develop ideas and communicate projects.',
       p2:
-        'I work with an analytical and exploratory approach, from site reading and mapping to modelling, visualization, and detailing. At the same time, I care that what is designed works in practice, has aesthetic qualities, and can be built and maintained.',
+        'I work in an analytical and exploratory way, from mapping to model and detail, and I care that what I draw works in practice, looks good, and can be built and maintained.',
       p3:
-        'I am now looking to join a practice where I can contribute both landscape expertise and digital ways of working, learn from others, and develop good solutions collaboratively.',
+        'I am now looking to join a practice where I can use both landscape architecture and digital tools, and learn from others.',
     },
     contact: {
       title: 'Get in touch',
@@ -164,7 +164,7 @@ export const content = {
       connectTitle: 'Connect',
       availabilityTitle: 'Availability',
       availabilityText:
-        'Open to landscape architecture roles, and to selected collaborations in mapping, visualization, design research, and digital workflows.',
+        'I am especially interested in mapping, visualization and design research.',
       availabilityBadge: 'Open to roles',
     },
   },
@@ -191,7 +191,7 @@ export const content = {
       modeProjects: 'Prosjekter',
       modeSkills: 'Metoder',
       projectsIntro:
-        'Akademiske og egne arbeider innen terreng, infrastruktur, kartlegging, modellstudier og landskapssystemer.',
+        'Prosjekter fra AHO og egne arbeider, fra rassikring og kulturlandskap til parker og fysiske objekter.',
       skillsIntro:
         'Metoder og verktøy for å lese steder, teste forslag og formidle komplekse landskapsforhold tydelig.',
       more: 'Mer',
@@ -207,7 +207,7 @@ export const content = {
       kicker: 'Landskap / innsamling / modell',
       title: 'LAB',
       intro:
-        'Eksperimenter i hvordan terreng kan registreres, rekonstrueres og oppleves. Lab utvider porteføljen med uferdige tekniske studier og nye måter å lese landskap på.',
+        'Her prøver jeg ut måter å registrere, gjenskape og vise terreng på, med droner, skanning og 3D. Flere av forsøkene er uferdige.',
       heroAlt: 'Punktskyrekonstruksjon av terreng og vegetasjon ved Kjenesskreda',
       lenses: [
         { label: 'Innsamling', value: 'Drone · bilde · skann' },
@@ -216,7 +216,7 @@ export const content = {
       ],
       indexKicker: 'Felttester',
       indexTitle: 'Pågående eksperimenter',
-      indexIntro: 'Små, fokuserte forsøk bygget på faktiske steder og prosjektmateriale.',
+      indexIntro: 'Forsøk med materiale fra egne prosjekter.',
       inDevelopment: 'Viewer forberedes',
       prototype: 'Prototyp',
       viewer: {
@@ -236,13 +236,13 @@ export const content = {
         zoomOut: 'Zoom ut',
         reset: 'Nullstill',
       },
-      note: 'Metode og begrensninger publiseres sammen med hvert eksperiment.',
+      note: 'Under arbeid.',
       experiments: [
         {
           number: '01',
           meta: 'Kjenesskreda · fotogrammetri · WebGPU',
           title: 'Gaussian splat-viewer',
-          description: 'En romlig rekonstruksjon fra drone- og bakkebilder som tester hvordan en registrert scene kan formidle skala, materielle forhold og feltobservasjoner.',
+          description: 'Et forsøk på å gjenskape Kjenesskreda i 3D fra drone- og bakkebilder.',
           image: '/projects/impermanence-maintenance/01-drone-overview-bw.webp',
           alt: 'Droneblikk over skredløpet ved Kjenesskreda',
           caption: 'Kildemateriale · Kjenesskreda, 2025',
@@ -251,7 +251,7 @@ export const content = {
           number: '02',
           meta: 'Kjenesskreda · LiDAR · punktsky',
           title: 'Terreng som punkter',
-          description: 'Laserdata av fjellsiden ved Kjenesskreda og Esefjorden nedenfor. Utsnittet er 2,2 × 3,6 km. Skogen gir tette punkter, mens fjorden nesten ikke gir noen.',
+          description: 'Laserdata av fjellsiden ved Kjenesskreda og Esefjorden nedenfor. Utsnittet er 2,2 × 3,6 km. Skogen vises som tette punkter, mens fjorden er svart fordi punktene fra vannflaten er fjernet.',
           image: '/projects/impermanence-maintenance/00-point-cloud-aho.webp',
           alt: 'Monokrom punktsky av det bratte terrenget ved Kjenesskreda',
           caption: 'Punktskystudie · Kjenesskreda, 2025',
@@ -270,17 +270,17 @@ export const content = {
       ],
     },
     studies: {
-      kicker: 'Feltarbeid, materiale og kollektive eksperimenter',
+      kicker: 'Feltarbeid, materialer og verksteder',
       title: 'Studier og verksteder',
       intro:
-        'Et utvalg korte undersøkelser utviklet gjennom feltarbeid, fotografi, materialtesting og samarbeidsbaserte verksteder ved siden av større prosjekter.',
+        'Ved siden av de større prosjektene har jeg arbeidet med foto, materialprøver og verksteder. Her er et utvalg.',
       fieldworkLabel: 'Feltarbeid og fotografi',
-      materialLabel: 'Material- og representasjonsstudier',
-      workshopLabel: 'Verksteder og kollektive eksperimenter',
+      materialLabel: 'Materialstudier',
+      workshopLabel: 'Verksteder',
       transitionsCategory: 'Selvinitiert fotografisk studie',
       projectTitle: 'Transitions — Portugal, 2025',
       description:
-        'En selvinitiert fotoserie laget under en studietur til Portugal i 2025. De samme 36 fotografiene vises i to hastigheter, slik at sekvensen kan leses i både et langsomt og et komprimert tempo.',
+        '36 fotografier fra en studietur til Portugal i 2025, vist i to hastigheter.',
       comparisonLabel: 'Transitions vist i to animasjonshastigheter',
       slowLabel: '0,5 fps',
       slowDetail: '36 fotografier · 72 sekunder per runde',
@@ -293,7 +293,7 @@ export const content = {
       aquateketCategory: 'Materialstudie, verksted, AHO 2021',
       aquateketTitle: 'Aquateket',
       aquateketDescription:
-        'En serie materialeksperimenter som oversetter vanntilstander - bølgete, fossende og skummende - gjennom maling, vann, betong og organisk materiale.',
+        'En serie forsøk på å vise bølgende, fossende og skummende vann med maling, vann, betong og organisk materiale.',
       aquateketImages: [
         { alt: 'Bølgete, maling dratt med pinne og skrapt med skarp gjenstand', label: 'Bølgete\n"Maling dratt med pinne og skrapt med skarp gjenstand"' },
         { alt: 'Bølgete, maling dratt med pinne i horisontale drag', label: 'Bølgete\n"Maling dratt med pinne i horisontale drag"' },
@@ -308,11 +308,11 @@ export const content = {
     about: {
       title: 'Om meg',
       p1:
-        'Jeg er utdannet landskapsarkitekt fra AHO og er særlig nysgjerrig på hvordan digitale verktøy og ny teknologi kan brukes til å forstå steder, utvikle ideer og formidle landskapsprosjekter.',
+        'Jeg er landskapsarkitekt fra AHO og er særlig nysgjerrig på hvordan digitale verktøy kan brukes til å forstå steder, utvikle ideer og formidle prosjekter.',
       p2:
-        'Jeg arbeider analytisk og utforskende, fra stedslesning og kartlegging til modellering, visualisering og detaljering. Samtidig er jeg opptatt av at det som tegnes skal fungere i praksis, ha estetiske kvaliteter og være mulig å bygge og vedlikeholde.',
+        'Jeg arbeider analytisk og utforskende, fra kartlegging til modell og detalj, og er opptatt av at det jeg tegner skal fungere i praksis, se bra ut og være mulig å bygge og vedlikeholde.',
       p3:
-        'Nå ønsker jeg å bli en del av et fagmiljø der jeg kan bidra med både landskapsfaglig forståelse og digitale arbeidsmåter, lære av andre og utvikle gode løsninger i samarbeid.',
+        'Nå ser jeg etter et fagmiljø der jeg kan bruke både landskapsfaget og digitale verktøy, og lære av andre.',
     },
     contact: {
       title: 'Ta kontakt',
@@ -329,7 +329,7 @@ export const content = {
       connectTitle: 'Lenker',
       availabilityTitle: 'Tilgjengelighet',
       availabilityText:
-        'Åpen for stillinger innen landskapsarkitektur og utvalgte samarbeid innen kartlegging, visualisering, designbasert forskning og digitale arbeidsflyter.',
+        'Jeg er særlig interessert i kartlegging, visualisering og designforskning.',
       availabilityBadge: 'Åpen for roller',
     },
   },

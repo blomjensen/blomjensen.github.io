@@ -12,8 +12,7 @@ const heroCopy = {
   en: {
     kicker: 'Portfolio',
     title: 'Bjørn Blom-Jensen',
-    lead:
-      'Here you will find selected work from AHO and independent studies of terrain, infrastructure, mapping, physical models, and landscape systems.',
+    lead: 'Selected work from AHO and studies of my own, on terrain, infrastructure and mapping.',
     viewWork: 'View selected work',
     contact: 'Contact',
     imageAlt: 'Portrait of Bjørn Blom-Jensen',
@@ -46,8 +45,7 @@ const heroCopy = {
   no: {
     kicker: 'Portefølje',
     title: 'Bjørn Blom-Jensen',
-    lead:
-      'Her finner du utvalgte arbeider fra AHO og egne studier innen terreng, infrastruktur, kartlegging, fysiske modeller og landskapssystemer.',
+    lead: 'Utvalgte arbeider fra AHO og egne studier, om terreng, infrastruktur og kartlegging.',
     viewWork: 'Se utvalgte arbeider',
     contact: 'Kontakt',
     imageAlt: 'Portrett av Bjørn Blom-Jensen',

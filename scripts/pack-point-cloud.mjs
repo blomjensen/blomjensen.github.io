@@ -1,11 +1,15 @@
 // Thins a point cloud into the small file that the Lab viewer loads.
 //
-//   node scripts/pack-point-cloud.mjs <cloud.ply> <output.bin> [points]
+//   node scripts/pack-point-cloud.mjs <cloud.ply> <output.bin> [points] [water]
 //
 // Reads a binary little-endian PLY from CloudCompare with x = east, y = north
 // and z = up in metres. Keep that file outside the repository. Points classed
 // as noise (LAS class 7 and 18) are dropped and the rest are sampled at
 // random, which keeps the differences in density that make the terrain legible.
+//
+// [water] removes the surface of the fjord: a height, below which every point
+// is dropped, then flight-line:height for strips flown at another tide. The
+// Lab file was made with 400000 points and water -771.9,608:-771.15.
 //
 // Output (little endian), read by src/lib/pointCloudView.ts:
 //   0   4 bytes      "PTS1"
@@ -14,8 +18,8 @@
 //   20  uint16 x 3   per point: position, each axis 0-65535 of its extent
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const [input, output, wanted = '400000'] = process.argv.slice(2);
-if (!input || !output) throw new Error('Usage: pack-point-cloud.mjs <cloud.ply> <output.bin> [points]');
+const [input, output, wanted = '400000', water = ''] = process.argv.slice(2);
+if (!input || !output) throw new Error('Usage: pack-point-cloud.mjs <cloud.ply> <output.bin> [points] [water]');
 
 const HEADER = 20;
 const NOISE = new Set([7, 18]);
@@ -35,9 +39,21 @@ for (const [, type, name] of header.matchAll(/^property (\w+) (\S+)$/gm)) {
 }
 const read = (index, name) => ply.readFloatLE(headerEnd + index * stride + offsets[name]);
 
+const waterLevels = water.split(',').filter(Boolean).map((entry) => {
+  const [height, strip] = entry.split(':').reverse();
+  return { height: Number(height), strip: strip && Number(strip) };
+});
+const isNoise = (i) =>
+  'scalar_Classification' in offsets && NOISE.has(read(i, 'scalar_Classification'));
+const isWater = (i) =>
+  waterLevels.some(
+    ({ height, strip }) =>
+      read(i, 'z') < height && (!strip || read(i, 'scalar_Point_Source_ID') === strip),
+  );
+
 const kept = [];
 for (let i = 0; i < total; i += 1) {
-  if (!('scalar_Classification' in offsets) || !NOISE.has(read(i, 'scalar_Classification'))) kept.push(i);
+  if (!isNoise(i) && !isWater(i)) kept.push(i);
 }
 
 // Seeded, so the same input always gives the same file.
@@ -74,4 +90,4 @@ points.forEach((point, i) =>
   }),
 );
 writeFileSync(output, file);
-console.log(`${count} of ${total} points, ${(file.length / 1e6).toFixed(2)} MB`);
+console.log(`${count} of ${total} points (${kept.length} after cleaning), ${(file.length / 1e6).toFixed(2)} MB`);
