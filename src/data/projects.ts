@@ -63,12 +63,12 @@ export const projects: Project[] = [
     title: { en: 'Impermanence & Maintenance', no: 'Impermanence & Maintenance' },
     category: { en: 'Diploma project, AHO, Spring 2026', no: 'Diplomprosjekt, AHO, vår 2026' },
     description: {
-      en: 'Avalanche protection for FV55 at Kjenesskreda, with maintenance as a visible part of the structure.',
-      no: 'Rassikring av FV55 ved Kjenesskreda, med vedlikeholdet som en synlig del av anlegget.',
+      en: 'Avalanche protection for FV55 at Kjenesskreda, Balestrand.',
+      no: 'Skredsikring av FV55 ved Kjenesskreda, Balestrand.',
     },
     fullDescription: {
-      en: 'At Kjenesskreda near Balestrand, FV55 is squeezed between a steep mountainside and the fjord, and is exposed to avalanches. The project looks at how the existing road can be better protected, and how that protection can become a visible part of the landscape. Modular walls, a gallery and an avalanche dam slow, redirect and collect snow and debris, so that the maintenance can be seen as well. We worked our way there through terrain mapping, point clouds, digital simulations and 1:200 models.',
-      no: 'Ved Kjenesskreda nær Balestrand ligger FV55 klemt mellom en bratt fjellside og fjorden, og er utsatt for skred. Prosjektet undersøker hvordan den eksisterende veien kan sikres bedre, og hvordan sikringen kan bli en synlig del av landskapet. Modulære vegger, et skredgalleri og en skredvoll bremser, leder og samler snø og løsmasser, slik at også vedlikeholdet blir synlig. Vi arbeidet oss fram gjennom terrengkartlegging, punktskyer, digitale simuleringer og modeller i 1:200.',
+      en: 'At Kjenesskreda near Balestrand, FV55 follows the narrow edge of Esefjorden, where avalanches, debris and runoff come down towards the road. A bridge across the fjord has been discussed for decades. We looked instead at how the existing road can be protected. Modular walls, a gallery and an avalanche dam slow, redirect and collect snow and debris. Parts can be replaced, and the clearing and repair work stays visible from the road. We used terrain data, point clouds, avalanche registrations and simulations, and tested the design in a 1:200 working model.',
+      no: 'Ved Kjenesskreda nær Balestrand følger FV55 den smale kanten langs Esefjorden, der snøskred, løsmasser og avrenning kommer ned mot veien. En bro over fjorden har vært diskutert i flere tiår. Vi så i stedet på hvordan den eksisterende veien kan sikres. Modulære vegger, et skredgalleri og en skredvoll bremser, leder og samler snø og løsmasser. Deler kan skiftes ut, og arbeidet med å rydde og reparere er synlig fra veien. Vi brukte terrengdata, punktskyer, skredregistreringer og simuleringer, og prøvde ut forslaget i en arbeidsmodell i 1:200.',
     },
     facts: [
       { label: { en: 'Period', no: 'Periode' }, value: { en: 'Spring 2026', no: 'Vår 2026' } },
@@ -237,12 +237,12 @@ export const projects: Project[] = [
     title: { en: 'The Road', no: 'The Road' },
     category: { en: 'AHO studio, Autumn 2025', no: 'AHO-studio, høst 2025' },
     description: {
-      en: 'Road protection in steep terrain along Rv13 at Lonavatnet.',
-      no: 'Veisikring i bratt terreng langs Rv13 ved Lonavatnet.',
+      en: 'Road protection along Rv13 at Lonavatnet.',
+      no: 'Veisikring langs Rv13 ved Lonavatnet.',
     },
     fullDescription: {
-      en: 'The course The Road looked at roads as landscapes, including their materials, ecology and social side. We worked with a steep stretch of Rv13 at Lonavatnet and used detailed site mapping and physical models to try out a series of protective structures along the road.',
-      no: 'Kurset The Road tok for seg veier som landskap, med materialer, økologi og sosiale forhold. Vi arbeidet med en bratt strekning av Rv13 ved Lonavatnet, og brukte detaljert stedskartlegging og fysiske modeller til å prøve ut en rekke sikringskonstruksjoner langs veien.',
+      en: 'The project is about protecting Rv13 where the road runs close to Lonavatnet. We mapped the site and built physical models of the slope, the road and the protective structures.',
+      no: 'Prosjektet handler om sikring av Rv13 der veien går tett langs Lonavatnet. Vi kartla stedet og bygde fysiske modeller av skråningen, veien og sikringskonstruksjonene.',
     },
     facts: [
       { label: { en: 'Period', no: 'Periode' }, value: { en: 'Autumn 2025', no: 'Høst 2025' } },
@@ -297,12 +297,12 @@ export const projects: Project[] = [
     title: { en: 'Borgeskogen', no: 'Borgeskogen' },
     category: { en: 'AHO studio, Spring 2025', no: 'AHO-studio, vår 2025' },
     description: {
-      en: 'Terrain, water and everyday access at Borgeskogen.',
-      no: 'Terreng, vann og hverdagsadkomst i Borgeskogen.',
+      en: 'Terrain, planting and local stone at Borgeskogen.',
+      no: 'Terreng, beplantning og lokal stein i Borgeskogen.',
     },
     fullDescription: {
-      en: 'The project moves from the large terrain at Borgeskogen down to the individual detail. With relief maps, models seen at eye level and a 1:50 construction section, we tested how ground, vegetation, drainage and local stone can meet where people move through the site.',
-      no: 'Prosjektet går fra det store terrenget i Borgeskogen og ned til den enkelte detaljen. Med relieffkart, modeller sett i øyehøyde og et konstruksjonssnitt i 1:50 prøvde vi ut hvordan terreng, vegetasjon, drenering og lokal stein kan møtes der folk ferdes.',
+      en: 'The project goes from relief maps of the terrain to a 1:50 construction section. The section shows a planted berm with birch, rowan and upright beech, built up on rocks that drain the water and give the roots something to hold on to. The gravel is local red granite and the curb is tønsbergite, a stone from the area.',
+      no: 'Prosjektet går fra relieffkart over terrenget til et konstruksjonssnitt i 1:50. Snittet viser en beplantet voll med bjørk, rogn og søylebøk, bygget opp på stein som drenerer vannet og gir røttene feste. Grusen er lokal rød granitt, og kantsteinen er tønsbergitt, en stein fra området.',
     },
     facts: [
       { label: { en: 'Period', no: 'Periode' }, value: { en: '2025', no: '2025' } },
@@ -372,8 +372,8 @@ export const projects: Project[] = [
       no: 'Bebyggelse, steinmurer og kulturlandskap på Røstlandet.',
     },
     fullDescription: {
-      en: 'The project began as group work in spring 2023, about Røstlandet and the pressure on its bird cliffs and cultural landscape. I continued it on my own in spring 2024. By laying orthophotos, relief, settlement and registered stone walls over each other, I looked at how terrain and water have shaped both the boundaries and the way people move around.',
-      no: 'Prosjektet begynte som gruppearbeid våren 2023, og handlet om Røstlandet og presset på fuglefjellene og kulturlandskapet. Våren 2024 arbeidet jeg videre med det alene. Ved å legge ortofoto, relieff, bebyggelse og registrerte steinmurer over hverandre så jeg på hvordan terreng og vann har formet både grensene og måten folk ferdes på.',
+      en: 'The project began as group work about Røstlandet in spring 2023, and I continued it on my own in spring 2024. It is about the cultural landscape on the island, and includes maps of relief, settlement and registered stone walls, along with models, charcoal drawings and photographs. One study compares the present situation with a 200-year storm surge.',
+      no: 'Prosjektet begynte som gruppearbeid om Røstlandet våren 2023, og våren 2024 arbeidet jeg videre med det alene. Det handler om kulturlandskapet på øya, og består av kart over relieff, bebyggelse og registrerte steinmurer, sammen med modeller, kulltegninger og foto. En av studiene sammenligner dagens situasjon med en 200 års stormflo.',
     },
     facts: [
       {
@@ -668,12 +668,12 @@ export const projects: Project[] = [
     title: { en: 'Edge Landscape', no: 'Edge Landscape' },
     category: { en: 'AHO studio, Autumn 2024', no: 'AHO-studio, høst 2024' },
     description: {
-      en: 'A blue-green park system linking forest edge, hidden streams and post-war housing at Rødtvet.',
-      no: 'Et blågrønt parksystem som knytter sammen skogkant, skjulte bekker og etterkrigsbebyggelse på Rødtvet.',
+      en: 'Rain paths and community gardens at Rødtvet, Oslo.',
+      no: 'Regnveier og felleshager på Rødtvet i Oslo.',
     },
     fullDescription: {
-      en: 'Rødtvet has been farmland, was built up with housing after the war, and is today a multicultural neighbourhood. Through fieldwork and aerial mapping we followed how forest edges, streams, housing, schools and roads shape everyday life there. “Structure Spaces of Tomorrow” proposes rain paths, community gardens and meeting places that connect the area and bring the hidden streams and the traces of farming back into view.',
-      no: 'Rødtvet har vært jordbruksland, ble bygget ut med boliger etter krigen og er i dag et flerkulturelt nærmiljø. Gjennom feltarbeid og kartlegging fra flyfoto fulgte vi hvordan skogkanter, bekker, boliger, skoler og veier preger hverdagen der. «Structure Spaces of Tomorrow» foreslår regnveier, felleshager og møteplasser som binder området sammen og henter fram igjen de skjulte bekkene og sporene etter jordbruket.',
+      en: 'Rødtvet lies between the forest edge and the main road, with villas, small houses and apartment blocks side by side. We did fieldwork and mapped the streams Sandåsbekken and Veitvetbekken, the types of housing, the paths and the barriers. Among other things we noted that one of the housing courtyards faces inwards, and that a wall of trees closes off the view of Groruddalen. “Structure Spaces of Tomorrow” proposes rain paths and community gardens for the area.',
+      no: 'Rødtvet ligger mellom skogkanten og hovedveien, med villaer, småhus og blokker side om side. Vi gjorde feltarbeid og kartla Sandåsbekken og Veitvetbekken, boligtypene, gangforbindelsene og barrierene. Vi noterte blant annet at et av boligtunene vender innover, og at en vegg av trær stenger for utsikten mot Groruddalen. «Structure Spaces of Tomorrow» foreslår regnveier og felleshager i området.',
     },
     facts: [
       { label: { en: 'Period', no: 'Periode' }, value: { en: 'Autumn 2024', no: 'Høst 2024' } },
@@ -796,12 +796,12 @@ export const projects: Project[] = [
     title: { en: 'Design by Entropy', no: 'Design by Entropy' },
     category: { en: 'Pre-diploma, AHO, Autumn 2025', no: 'Prediplom, AHO, høst 2025' },
     description: {
-      en: 'How materials change over time, and what that means for the upkeep of Oslo\'s parks.',
-      no: 'Hvordan materialer endrer seg over tid, og hva det betyr for driften av parker i Oslo.',
+      en: 'Material change as a starting point for design, studied in three Oslo parks.',
+      no: 'Materialendring som utgangspunkt for design, undersøkt i tre parker i Oslo.',
     },
     fullDescription: {
-      en: 'The starting point was that wear and ageing can be part of the design, not just faults to be repaired. I looked at how weather, use, maintenance and detailing have left their mark on three parks in Oslo, talked to Bymiljøetaten and Sagene district, and read Parkinstruks. The work led to the Patina Card, a small tool to use in the field, and became the basis for the diploma project.',
-      no: 'Utgangspunktet var at slitasje og aldring kan være en del av designet, og ikke bare feil som skal repareres. Jeg så på hvordan vær, bruk, drift og detaljering har satt spor i tre parker i Oslo, snakket med Bymiljøetaten og Bydel Sagene og leste Parkinstruks. Arbeidet førte til Patina Card, et lite verktøy til bruk i felt, og ble grunnlaget for diplomprosjektet.',
+      en: 'The project uses material change as a starting point for design. I surveyed details in three Oslo parks, talked to Bymiljøetaten and Sagene district, and read Parkinstruks. The result is the Patina Cards. Each card takes one detail and describes the material, how it looks and works today, what is likely to wear it down, and what can be learned for the next design.',
+      no: 'Prosjektet bruker materialendring som utgangspunkt for design. Jeg undersøkte detaljer i tre parker i Oslo, snakket med Bymiljøetaten og Bydel Sagene og leste Parkinstruks. Resultatet er Patina Cards. Hvert kort tar for seg én detalj og beskriver materialet, hvordan den ser ut og fungerer i dag, hva som trolig sliter på den, og hva man kan ta med seg til neste design.',
     },
     facts: [
       { label: { en: 'Period', no: 'Periode' }, value: { en: 'Autumn 2025', no: 'Høst 2025' } },
@@ -928,12 +928,12 @@ export const projects: Project[] = [
     title: { en: 'Perspective Engine', no: 'Perspective Engine' },
     category: { en: 'Decoding, Spring 2025', no: 'Decoding, vår 2025' },
     description: {
-      en: 'An object in wood and acrylic that changes with where you stand.',
-      no: 'Et objekt i tre og akryl som endrer seg med hvor du står.',
+      en: 'An object in wood and acrylic, developed in dialogue with AI.',
+      no: 'Et objekt i tre og akryl, utviklet i dialog med KI.',
     },
     fullDescription: {
-      en: 'Four laser-engraved acrylic panels overlap, each with its own viewpoint: human, animal, artificial and speculative. What you see depends on where you stand. I developed the object in dialogue with AI, to find out what it adds and where it falls short when it gets a say in design choices, proportions, fabrication and presentation.',
-      no: 'Fire lasergraverte akrylplater overlapper hverandre, hver med sitt perspektiv: menneskelig, animalsk, kunstig og spekulativt. Hva du ser, avhenger av hvor du står. Jeg utviklet objektet i dialog med KI, for å finne ut hva den tilfører og hvor den kommer til kort når den får være med på designvalg, proporsjoner, fabrikasjon og presentasjon.',
+      en: 'Four laser-engraved acrylic panels stand one behind the other in a wooden base. They represent a human, an animal, an artificial and a speculative viewpoint, and the lines overlap differently depending on where you stand. I developed the object in dialogue with AI, from design choices to fabrication, to test both the possibilities and the limits of working that way.',
+      no: 'Fire lasergraverte akrylplater står bak hverandre i en trefot. De representerer et menneskelig, et animalsk, et kunstig og et spekulativt perspektiv, og linjene overlapper ulikt etter hvor du står. Jeg utviklet objektet i dialog med KI, fra designvalg til fabrikasjon, for å teste både mulighetene og begrensningene ved å arbeide slik.',
     },
     facts: [
       { label: { en: 'Period', no: 'Periode' }, value: { en: 'Spring 2025', no: 'Vår 2025' } },
