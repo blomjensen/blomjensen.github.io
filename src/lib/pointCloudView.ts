@@ -24,16 +24,17 @@ const vertexShader = /* glsl */ `
   uniform vec3 extent;
   uniform float homeDistance;
   uniform float brightness;
+  uniform float baseSize;
   attribute vec3 cloud;
   varying float light;
 
   void main() {
     vec4 viewPosition = modelViewMatrix * vec4((cloud - 0.5) * extent, 1.0);
     gl_Position = projectionMatrix * viewPosition;
-    // One screen pixel from the starting view, growing as the visitor moves in
+    // Base size from the starting view, growing as the visitor moves in
     // and dimming as they move out and the points crowd together.
     float closeness = homeDistance / -viewPosition.z;
-    gl_PointSize = clamp(closeness, 1.0, 4.0);
+    gl_PointSize = baseSize * clamp(closeness, 1.0, 4.0);
     light = brightness * min(1.0, closeness * closeness);
   }
 `;
@@ -50,6 +51,8 @@ export type PointCloudView = {
   rotate: (radians: number) => void;
   zoom: (factor: number) => void;
   reset: () => void;
+  /** Filling the window, a plain wheel and any one-finger drag move the terrain. */
+  setExpanded: (expanded: boolean) => void;
   dispose: () => void;
 };
 
@@ -97,6 +100,7 @@ export async function mountPointCloud(
     uniforms: {
       extent: { value: extent },
       brightness: { value: 1 },
+      baseSize: { value: 1 },
       homeDistance: { value: 1 },
     },
     // Adding light where points overlap gives the see-through look of the
@@ -113,12 +117,11 @@ export async function mountPointCloud(
   scene.add(points);
 
   const radius = extent.length() / 2;
-  const camera = new PerspectiveCamera(38, 1, radius / 100, radius * 12);
+  const camera = new PerspectiveCamera(38, 1, radius / 100, radius * 40);
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   controls.enablePan = false;
-  controls.minDistance = radius * 0.5;
-  controls.maxDistance = radius * 5;
+  controls.minDistance = radius * 0.4;
   controls.maxPolarAngle = LOWEST_VIEW;
   // One finger sideways turns the terrain and one finger up or down still
   // scrolls the page. Two fingers zoom and tilt.
@@ -137,12 +140,11 @@ export async function mountPointCloud(
   };
   controls.addEventListener('change', requestDraw);
 
+  let homeDistance = 0;
+
   // Start above the fjord, looking west and slightly north at the slope.
   const reset = () => {
-    // Step back on narrow frames so the full width of the terrain fits.
-    const distance = (radius * 2.6) / Math.min(1, camera.aspect);
-    material.uniforms.homeDistance.value = distance;
-    camera.position.setFromSphericalCoords(distance, Math.PI * 0.33, Math.PI * 0.38);
+    camera.position.setFromSphericalCoords(homeDistance, Math.PI * 0.33, Math.PI * 0.38);
     requestDraw();
   };
 
@@ -153,18 +155,30 @@ export async function mountPointCloud(
     renderer.setPixelRatio(pixelRatio);
     renderer.setSize(width, height);
     // Overlapping points add up, so give each one less light when many share
-    // few pixels. The terrain covers roughly 0.42 x height squared.
-    const pixelsPerPoint = (0.42 * (height * pixelRatio) ** 2) / geometry.drawRange.count;
-    material.uniforms.brightness.value = Math.min(0.8, LIGHT * pixelsPerPoint);
+    // few pixels, and make them larger when there are pixels to spare. The
+    // terrain covers roughly 0.42 x the shorter side squared.
+    const shortSide = Math.min(width, height) * pixelRatio;
+    const pixelsPerPoint = (0.42 * shortSide ** 2) / geometry.drawRange.count;
+    const baseSize = Math.max(1, Math.sqrt(pixelsPerPoint));
+    material.uniforms.baseSize.value = baseSize;
+    material.uniforms.brightness.value = (LIGHT * pixelsPerPoint) / baseSize ** 2;
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+    // Stand closer in wide frames and further back in narrow ones, and
+    // keep the visitor's angle and zoom when the frame changes shape.
+    const previous = homeDistance;
+    homeDistance = (radius * 2.6) / Math.min(1.25, camera.aspect);
+    material.uniforms.homeDistance.value = homeDistance;
+    controls.maxDistance = homeDistance * 2;
+    if (previous) camera.position.multiplyScalar(homeDistance / previous);
     requestDraw();
   };
 
   // A plain wheel scrolls the page. Ctrl or cmd with the wheel, which is also
   // what a trackpad pinch sends, zooms the terrain.
+  let isExpanded = false;
   const passWheelToPage = (event: WheelEvent) => {
-    if (!event.ctrlKey && !event.metaKey) event.stopPropagation();
+    if (!isExpanded && !event.ctrlKey && !event.metaKey) event.stopPropagation();
   };
 
   host.addEventListener('wheel', passWheelToPage, { capture: true, passive: true });
@@ -190,6 +204,10 @@ export async function mountPointCloud(
         view.radius = Math.min(controls.maxDistance, Math.max(controls.minDistance, view.radius / factor));
       }),
     reset,
+    setExpanded: (expanded) => {
+      isExpanded = expanded;
+      canvas.style.touchAction = expanded ? 'none' : 'pan-y';
+    },
     dispose: () => {
       window.cancelAnimationFrame(frame);
       resizeObserver.disconnect();
