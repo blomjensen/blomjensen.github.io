@@ -26,7 +26,7 @@ export const content = {
       modeProjects: 'Projects',
       modeSkills: 'Methods',
       projectsIntro:
-        'Projects from AHO and independent work.',
+        'Projects from AHO and work of my own, from avalanche protection and cultural landscapes to parks and physical objects.',
       skillsIntro:
         'Methods and tools used to read sites, test proposals, and communicate complex landscape conditions clearly.',
       more: 'More',
@@ -86,7 +86,7 @@ export const content = {
           number: '02',
           meta: 'Kjenesskreda · LiDAR · point cloud',
           title: 'Terrain as points',
-          description: 'Laser data of the mountainside at Kjenesskreda and Esefjorden below. The area is 2.2 × 3.6 km. Forest returns dense points. The fjord is the black area, where points from the water surface have been removed.',
+          description: 'Laser data of the mountainside at Kjenesskreda and Esefjorden below. The area is 2.2 × 3.6 km. The forest shows up as dense points, while the fjord is left black because the points from the water surface have been removed.',
           image: '/projects/impermanence-maintenance/00-point-cloud-aho.webp',
           alt: 'Monochrome point cloud showing the steep terrain at Kjenesskreda',
           caption: 'Point-cloud study · Kjenesskreda, 2025',
@@ -108,7 +108,7 @@ export const content = {
       kicker: 'Fieldwork, materials and workshops',
       title: 'Studies & workshops',
       intro:
-        'Photography, material tests and workshops alongside the larger projects.',
+        'Alongside the larger projects I have worked with photography, material tests and workshops. Here is a selection.',
       fieldworkLabel: 'Fieldwork & photography',
       materialLabel: 'Material studies',
       workshopLabel: 'Workshops',
@@ -128,7 +128,7 @@ export const content = {
       aquateketCategory: 'Material study, workshop, AHO 2021',
       aquateketTitle: 'Aquateket',
       aquateketDescription:
-        'Rippling, cascading and foaming water, tested with paint, water, concrete and organic material.',
+        'A series of experiments in showing rippling, cascading and foaming water with paint, water, concrete and organic material.',
       aquateketImages: [
         { alt: 'Wavy, paint drawn with a stick and scraped with a sharp object', label: 'Wavy\n"Paint dragged with a stick and scraped with a sharp object"' },
         { alt: 'Wavy, paint drawn with a stick in horizontal strokes', label: 'Wavy\n"Paint dragged with a stick in horizontal strokes"' },
@@ -164,7 +164,7 @@ export const content = {
       connectTitle: 'Connect',
       availabilityTitle: 'Availability',
       availabilityText:
-        'Especially mapping, visualization and design research.',
+        'I am especially interested in mapping, visualization and design research.',
       availabilityBadge: 'Open to roles',
     },
   },
@@ -191,7 +191,7 @@ export const content = {
       modeProjects: 'Prosjekter',
       modeSkills: 'Metoder',
       projectsIntro:
-        'Prosjekter fra AHO og egne arbeider.',
+        'Prosjekter fra AHO og egne arbeider, fra rassikring og kulturlandskap til parker og fysiske objekter.',
       skillsIntro:
         'Metoder og verktøy for å lese steder, teste forslag og formidle komplekse landskapsforhold tydelig.',
       more: 'Mer',
@@ -251,7 +251,7 @@ export const content = {
           number: '02',
           meta: 'Kjenesskreda · LiDAR · punktsky',
           title: 'Terreng som punkter',
-          description: 'Laserdata av fjellsiden ved Kjenesskreda og Esefjorden nedenfor. Utsnittet er 2,2 × 3,6 km. Skogen gir tette punkter. Fjorden er det svarte, der punktene fra vannflaten er fjernet.',
+          description: 'Laserdata av fjellsiden ved Kjenesskreda og Esefjorden nedenfor. Utsnittet er 2,2 × 3,6 km. Skogen vises som tette punkter, mens fjorden er svart fordi punktene fra vannflaten er fjernet.',
           image: '/projects/impermanence-maintenance/00-point-cloud-aho.webp',
           alt: 'Monokrom punktsky av det bratte terrenget ved Kjenesskreda',
           caption: 'Punktskystudie · Kjenesskreda, 2025',
@@ -273,7 +273,7 @@ export const content = {
       kicker: 'Feltarbeid, materialer og verksteder',
       title: 'Studier og verksteder',
       intro:
-        'Foto, materialprøver og verksteder ved siden av de større prosjektene.',
+        'Ved siden av de større prosjektene har jeg arbeidet med foto, materialprøver og verksteder. Her er et utvalg.',
       fieldworkLabel: 'Feltarbeid og fotografi',
       materialLabel: 'Materialstudier',
       workshopLabel: 'Verksteder',
@@ -293,7 +293,7 @@ export const content = {
       aquateketCategory: 'Materialstudie, verksted, AHO 2021',
       aquateketTitle: 'Aquateket',
       aquateketDescription:
-        'Bølgende, fossende og skummende vann, undersøkt med maling, vann, betong og organisk materiale.',
+        'En serie forsøk på å vise bølgende, fossende og skummende vann med maling, vann, betong og organisk materiale.',
       aquateketImages: [
         { alt: 'Bølgete, maling dratt med pinne og skrapt med skarp gjenstand', label: 'Bølgete\n"Maling dratt med pinne og skrapt med skarp gjenstand"' },
         { alt: 'Bølgete, maling dratt med pinne i horisontale drag', label: 'Bølgete\n"Maling dratt med pinne i horisontale drag"' },
@@ -329,7 +329,7 @@ export const content = {
       connectTitle: 'Lenker',
       availabilityTitle: 'Tilgjengelighet',
       availabilityText:
-        'Særlig kartlegging, visualisering og designforskning.',
+        'Jeg er særlig interessert i kartlegging, visualisering og designforskning.',
       availabilityBadge: 'Åpen for roller',
     },
   },

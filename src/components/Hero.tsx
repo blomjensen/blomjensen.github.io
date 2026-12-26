@@ -12,7 +12,7 @@ const heroCopy = {
   en: {
     kicker: 'Portfolio',
     title: 'Bjørn Blom-Jensen',
-    lead: 'Selected work from AHO and independent studies.',
+    lead: 'Selected work from AHO and studies of my own, on terrain, infrastructure and mapping.',
     viewWork: 'View selected work',
     contact: 'Contact',
     imageAlt: 'Portrait of Bjørn Blom-Jensen',
@@ -45,7 +45,7 @@ const heroCopy = {
   no: {
     kicker: 'Portefølje',
     title: 'Bjørn Blom-Jensen',
-    lead: 'Utvalgte arbeider fra AHO og egne studier.',
+    lead: 'Utvalgte arbeider fra AHO og egne studier, om terreng, infrastruktur og kartlegging.',
     viewWork: 'Se utvalgte arbeider',
     contact: 'Kontakt',
     imageAlt: 'Portrett av Bjørn Blom-Jensen',
